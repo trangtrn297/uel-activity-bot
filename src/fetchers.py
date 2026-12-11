@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 import html
 from html.parser import HTMLParser
@@ -476,6 +476,148 @@ def parse_html_links(
     return items
 
 
+def _parse_vn_datetime(value: Any) -> Optional[datetime]:
+    """Parse a local Vietnam (UTC+7) datetime string into a UTC-aware datetime."""
+    if not isinstance(value, str):
+        return None
+    text = value.strip()
+    if not text:
+        return None
+
+    iso_text = text[:-1] + "+00:00" if text.endswith("Z") else text
+    try:
+        dt = datetime.fromisoformat(iso_text)
+    except ValueError:
+        for fmt in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%d %H:%M", "%Y-%m-%d"):
+            try:
+                dt = datetime.strptime(text, fmt)
+                break
+            except ValueError:
+                dt = None  # type: ignore[assignment]
+        if dt is None:
+            return None
+
+    vn_tz = timezone(timedelta(hours=7))
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=vn_tz)
+    return dt.astimezone(timezone.utc)
+
+
+def _is_truthy_flag(value: Any) -> bool:
+    if isinstance(value, str):
+        return value.strip().lower() in {"1", "true", "yes"}
+    return bool(value)
+
+
+def _parse_appyouth_events(
+    data: Any,
+    source_id: str,
+    source_name: str,
+    skip_full: bool = True,
+) -> list[PostItem]:
+    """Parse AppYouth UEL portal AJAX JSON payload into normalized PostItem instances."""
+    if not isinstance(data, dict) or data.get("success") is False:
+        return []
+
+    inner = data.get("data")
+    if isinstance(inner, dict) and isinstance(inner.get("events"), list):
+        events = inner["events"]
+    elif isinstance(data.get("events"), list):
+        events = data["events"]
+    elif isinstance(inner, list):
+        events = inner
+    else:
+        return []
+
+    closed_statuses = (
+        {"ended", "closed", "cancelled", "full"}
+        if skip_full
+        else {"ended", "closed", "cancelled"}
+    )
+
+    items: list[PostItem] = []
+    for ev in events:
+        if not isinstance(ev, dict):
+            continue
+
+        ev_id = str(ev.get("id") or "").strip()
+        raw_share = str(ev.get("share_link") or "").strip()
+        if raw_share:
+            raw_url = raw_share
+        elif ev_id:
+            raw_url = f"https://appyouth.uel.edu.vn/hoatdong/?event_id={ev_id}"
+        else:
+            raw_url = "https://appyouth.uel.edu.vn/hoatdong/"
+        url = canonicalize_url(raw_url)
+
+        unit = (
+            str(ev.get("creator_unit") or ev.get("fanpage_name") or "").strip()
+            or "Tuổi trẻ UEL"
+        )
+        item_source_name = f"AppYouth UEL - {unit}" if unit else source_name
+        title = _strip_html(str(ev.get("event_name") or ""))
+
+        end_raw = str(ev.get("end_time") or "").strip()
+        deadline_at = _parse_vn_datetime(end_raw)
+        has_time_in_deadline = bool(
+            deadline_at is not None
+            and end_raw
+            and ":" in end_raw
+            and not end_raw.endswith("00:00:00")
+        )
+
+        status = str(ev.get("status") or "").strip().lower()
+        is_expired_flag = _is_truthy_flag(ev.get("is_history")) or (status in closed_statuses)
+
+        drl_pts = ev.get("diem_ren_luyen")
+        drl_crit = ev.get("drl_criteria")
+        ctxh = ev.get("ctxh_days")
+        location = _strip_html(str(ev.get("location") or ev.get("address") or ""))
+        description = _strip_html(str(ev.get("description") or ""))
+
+        content_parts: list[str] = [f"Đơn vị: {unit}"]
+        if drl_pts not in (None, "", 0, "0", 0.0):
+            crit_text = _strip_html(str(drl_crit or ""))
+            if crit_text:
+                content_parts.append(f"+{drl_pts} ĐRL ({crit_text})")
+            else:
+                content_parts.append(f"+{drl_pts} ĐRL")
+        if ctxh not in (None, "", 0, "0", 0.0):
+            content_parts.append(f"+{ctxh} ngày CTXH")
+        if location:
+            content_parts.append(f"Địa điểm: {location}")
+        if end_raw:
+            content_parts.append(f"Hạn đăng ký: {end_raw}")
+        if description:
+            content_parts.append(description)
+        content = " | ".join(content_parts)
+
+        extra_meta = {
+            "drl_points": drl_pts,
+            "drl_criteria": drl_crit,
+            "ctxh_days": ctxh,
+            "status": status,
+        }
+        post_id = make_post_id(source_id=source_id, raw_id=ev_id or None, url=url, title=title)
+        items.append(
+            PostItem(
+                id=post_id,
+                source_id=source_id,
+                source_name=item_source_name,
+                title=title,
+                content=content,
+                url=url,
+                published_at=None,
+                deadline_at=deadline_at,
+                has_time_in_deadline=has_time_in_deadline,
+                is_expired_flag=is_expired_flag,
+                extra_meta=extra_meta,
+            )
+        )
+
+    return items
+
+
 def _apify_items_to_posts(
     dataset_items: Any,
     source_id: str,
@@ -547,6 +689,21 @@ def fetch_source(
         xml_text = _http_get(source_url, timeout=timeout)
         return parse_rss_xml(xml_text=xml_text, source_id=source_id, source_name=source_name)
 
+    if source_type == "appyouth_uel":
+        source_url = (
+            str(source.get("url") or "").strip()
+            or "https://appyouth.uel.edu.vn/hoatdong/wp-admin/admin-ajax.php?action=dhs_portal_get_events"
+        )
+        raw_json = _http_get(source_url, timeout=timeout)
+        data = json.loads(raw_json)
+        skip_full = bool(source.get("skip_full", True))
+        return _parse_appyouth_events(
+            data=data,
+            source_id=source_id,
+            source_name=source_name,
+            skip_full=skip_full,
+        )
+
     if source_type == "apify_facebook":
         token = (apify_token or "").strip()
         if not token:
@@ -563,13 +720,20 @@ def fetch_source(
         if not start_urls:
             raise ValueError(f"Apify Facebook source {source_id} has no url or page_urls")
 
+        actor_id = (
+            str(source.get("actor_id") or "").strip() or "apify~facebook-posts-scraper"
+        ).replace("/", "~")
+        apify_endpoint = (
+            f"https://api.apify.com/v2/acts/{actor_id}/run-sync-get-dataset-items"
+        )
+
         apify_timeout = max(timeout, int(source.get("timeout", 180)))
         payload = {
             "startUrls": start_urls,
             "resultsLimit": int(source.get("results_limit", 10)),
         }
         dataset_items = _http_post_json(
-            _APIFY_FACEBOOK_ENDPOINT,
+            apify_endpoint,
             payload=payload,
             headers={"Authorization": f"Bearer {token}"},
             timeout=apify_timeout,

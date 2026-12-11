@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from datetime import datetime
 import hashlib
 import re
-from typing import Optional
+from typing import Any, Optional
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 _TRACKING_QUERY_PARAMS = frozenset({"fbclid", "mibextid", "ref"})
@@ -24,6 +24,10 @@ class PostItem:
     content: str
     url: str
     published_at: Optional[datetime] = None
+    deadline_at: Optional[datetime] = None
+    has_time_in_deadline: bool = False
+    is_expired_flag: bool = False
+    extra_meta: Optional[dict[str, Any]] = None
 
 
 @dataclass
@@ -37,6 +41,7 @@ class MatchResult:
     summary: str
     reason: str
     used_ai: bool = False
+    deadline_str: Optional[str] = None
 
 
 def canonicalize_url(url: str) -> str:

@@ -7,8 +7,10 @@ import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
+from datetime import datetime, timezone
 from typing import Optional
 
+from src.deadline import check_post_deadline, resolve_vn_tz
 from src.models import MatchResult, PostItem
 
 try:
@@ -109,19 +111,33 @@ def _call_gemini(
     gemini_api_key: str,
     gemini_model: str,
     timeout: int,
+    today_vn_str: Optional[str] = None,
 ) -> Optional[MatchResult]:
     """Verify and summarize a candidate post using the Gemini REST API."""
+    date_instruction = (
+        f"Ngày hôm nay (giờ Việt Nam): {today_vn_str}. "
+        'Nếu hạn đăng ký/nộp bài đã trôi qua trước ngày hôm nay, hãy đặt "matched": false.\n'
+        if today_vn_str
+        else ""
+    )
+    deadline_line = (
+        f"Hạn chót phát hiện: {base_result.deadline_str}\n"
+        if base_result.deadline_str
+        else ""
+    )
     prompt = (
         "Bạn là trợ lý lọc tin hoạt động sinh viên Trường Đại học Kinh tế - Luật (UEL).\n"
         "Hãy phân tích bài đăng sau và xác định xem bài đăng có phải là:\n"
         "1. 'minigame': minigame, giveaway, quay số trúng thưởng, đố vui có quà.\n"
         "2. 'drl': hoạt động/sự kiện/workshop/cuộc thi có cộng điểm rèn luyện (ĐRL) cho sinh viên.\n\n"
+        f"{date_instruction}"
         "Trả về DUY NHẤT một JSON hợp lệ với cấu trúc:\n"
         '{"matched": true/false, "categories": ["minigame"|"drl"], '
         '"summary": "tóm tắt ngắn gọn tiếng Việt dưới 300 ký tự", '
         '"reason": "lý do ngắn gọn"}\n\n'
         f"Nguồn: {post.source_name}\n"
         f"Tiêu đề: {post.title}\n"
+        f"{deadline_line}"
         f"Nội dung: {post.content[:2500]}\n"
         f"Từ khóa khớp: {', '.join(base_result.matched_keywords)}"
     )
@@ -192,11 +208,24 @@ def _call_gemini(
             summary=ai_summary,
             reason=ai_reason,
             used_ai=True,
+            deadline_str=base_result.deadline_str,
         )
     except Exception as exc:
         safe_err = _mask_secret(str(exc), gemini_api_key)
         logger.warning("Gemini classification failed (%s); falling back to keyword result.", safe_err)
         return None
+
+
+def _has_official_drl_meta(post: PostItem) -> bool:
+    if not isinstance(post.extra_meta, dict):
+        return False
+    for key in ("drl_points", "ctxh_days"):
+        try:
+            if float(post.extra_meta.get(key) or 0) > 0:
+                return True
+        except (TypeError, ValueError):
+            continue
+    return False
 
 
 def classify_post(
@@ -206,18 +235,37 @@ def classify_post(
     use_gemini: bool = False,
     gemini_model: str = "gemini-2.5-flash",
     timeout: int = 20,
+    now: Optional[datetime] = None,
+    tz_name: str = "Asia/Ho_Chi_Minh",
 ) -> MatchResult:
     """Classify a post for UEL minigames and DRL activities using keywords and optional Gemini."""
+    is_expired, deadline_str, dl_reason = check_post_deadline(
+        post, now=now, tz_name=tz_name
+    )
+    if is_expired:
+        return MatchResult(
+            matched=False,
+            categories=[],
+            matched_keywords=[],
+            score=0,
+            summary="",
+            reason=f"Expired: {dl_reason}",
+            used_ai=False,
+            deadline_str=deadline_str,
+        )
+
     norm_text = normalize_text(f"{post.title or ''}\n{post.content or ''}")
 
     matched_minigame = _collect_matches(norm_text, keywords_cfg.get("minigame", []))
     matched_drl = _collect_matches(norm_text, keywords_cfg.get("drl", []))
     matched_exclude = _collect_matches(norm_text, keywords_cfg.get("exclude", []))
 
+    has_official_drl = _has_official_drl_meta(post)
+
     categories: list[str] = []
     if matched_minigame:
         categories.append("minigame")
-    if matched_drl:
+    if matched_drl or has_official_drl:
         categories.append("drl")
 
     matched_keywords: list[str] = []
@@ -228,10 +276,18 @@ def classify_post(
             seen_kw.add(norm_kw)
             matched_keywords.append(kw)
 
+    if has_official_drl and not matched_drl:
+        official_kw = "appyouth" if "appyouth" in (post.source_id or "").lower() else "cộng đrl"
+        if normalize_text(official_kw) not in seen_kw:
+            seen_kw.add(normalize_text(official_kw))
+            matched_keywords.append(official_kw)
+
     has_explicit_minigame = len(matched_minigame) > 0
-    has_strong_drl = any(
-        normalize_text(kw) in STRONG_DRL_KEYWORDS for kw in matched_drl
-    ) or any(_match_keyword(norm_text, term) for term in STRONG_DRL_KEYWORDS)
+    has_strong_drl = (
+        has_official_drl
+        or any(normalize_text(kw) in STRONG_DRL_KEYWORDS for kw in matched_drl)
+        or any(_match_keyword(norm_text, term) for term in STRONG_DRL_KEYWORDS)
+    )
 
     excluded = (
         len(matched_exclude) > 0
@@ -265,15 +321,23 @@ def classify_post(
         summary=summary,
         reason=reason,
         used_ai=False,
+        deadline_str=deadline_str,
     )
 
     if use_gemini and gemini_api_key and gemini_api_key.strip() and base_result.matched:
+        tz = resolve_vn_tz(tz_name)
+        now_utc = now if now is not None else datetime.now(timezone.utc)
+        if now_utc.tzinfo is None:
+            now_utc = now_utc.replace(tzinfo=timezone.utc)
+        today_vn_str = now_utc.astimezone(tz).strftime("%Y-%m-%d")
+
         ai_result = _call_gemini(
             post=post,
             base_result=base_result,
             gemini_api_key=gemini_api_key.strip(),
             gemini_model=gemini_model,
             timeout=timeout,
+            today_vn_str=today_vn_str,
         )
         if ai_result is not None:
             return ai_result

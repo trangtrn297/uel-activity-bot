@@ -9,9 +9,10 @@ Bot tự động quét các kênh thông tin của Trường Đại học Kinh t
 - **Chạy tự động trên GitHub Actions** mỗi 10 phút (`*/10 * * * *`) — không cần server riêng.
 - **Lưu trạng thái bài đã xử lý** tại `state/seen_posts.json` để tránh đăng trùng và tự động dọn dẹp theo `state_retention_days` / `state_max_items`.
 - **Hỗ trợ đa nguồn dữ liệu** cấu hình trong `config.json`:
-  - RSS feed (`type: "rss"`, khuyến nghị dùng RSS.app / FetchRSS / RSSHub cho Fanpage Facebook).
-  - Apify Facebook Pages Scraper (`type: "apify_facebook"`, tùy chọn).
-  - Quét HTML công khai (`type: "html"`, mặc định bật `uel.edu.vn`).
+  - **AppYouth UEL Official API (`type: "appyouth_uel"`)**: Quét danh sách sự kiện cộng ĐRL/CTXH từ cổng Tuổi trẻ UEL (`appyouth.uel.edu.vn`) mỗi 10 phút hoàn toàn miễn phí.
+  - **Apify Facebook Pages Scraper (`type: "apify_facebook"`)**: Theo dõi sẵn **53 Fanpage** trường, Đoàn - Hội, Khoa và CLB UEL theo cơ chế xoay vòng lô (`batch_size`) tiết kiệm credit.
+  - **Quét HTML công khai (`type: "html"`)**: Mặc định bật `uel.edu.vn`.
+  - **RSS feed (`type: "rss"`)**: Tùy chọn dự phòng (RSS.app / FetchRSS / RSSHub).
 
 ---
 
@@ -50,35 +51,23 @@ Bot tự động quét các kênh thông tin của Trường Đại học Kinh t
 
 ---
 
-### Bước 3: Cấu hình nguồn tin (RSS / Apify / HTML) trong `config.json`
+### Bước 3: Cấu hình nguồn tin, lọc hạn nộp & tối ưu 53 Fanpage UEL
 
-Mặc định trong `config.json`, nguồn HTML `uel_website_html` đã được bật (`"enabled": true`), còn các nguồn RSS Fanpage đang để `"enabled": false` với URL mẫu để tránh lỗi khi chạy thử.
+Mặc định trong `config.json` đã cấu hình sẵn các nguồn trọng tâm cho sinh viên UEL:
 
-#### Cách 1: Dùng RSS cho các Fanpage UEL (Khuyên dùng)
-1. Dùng một dịch vụ tạo RSS từ Facebook Fanpage công khai như **RSS.app**, **FetchRSS**, hoặc tự host **RSSHub**:
-   - Tạo feed cho Fanpage chính thức của trường (ví dụ `https://www.facebook.com/uel.edu.vn`).
-   - Tạo feed cho Fanpage Đoàn - Hội UEL / Tuổi trẻ UEL hoặc các CLB/Khoa bạn quan tâm.
-2. Mở `config.json`, thay thế URL mẫu ở `uel_main_rss` và `uel_youth_rss` bằng link `.xml` / RSS thật của bạn, sau đó đổi `"enabled": false` thành `"enabled": true`:
-   ```json
-   {
-     "id": "uel_main_rss",
-     "name": "Fanpage Trường ĐH Kinh tế - Luật (UEL)",
-     "type": "rss",
-     "url": "https://rss.app/feeds/your-real-feed-id.xml",
-     "min_interval_minutes": 10,
-     "enabled": true
-   }
-   ```
-   Bạn có thể thêm nhiều nguồn RSS khác vào mảng `sources` với `id` riêng biệt.
-
-#### Cách 2: Dùng Apify (`apify_facebook`, tùy chọn)
-1. Nếu muốn lấy bài trực tiếp từ Fanpage Facebook qua Apify:
-   - Đăng ký tài khoản tại [Apify](https://apify.com/) và lấy **API Token**.
-   - Trong `config.json`, đổi `"enabled": true` ở mục `uel_apify_fb` (nên giữ `min_interval_minutes: 120` hoặc cao hơn để tiết kiệm credit miễn phí của Apify).
-   - Thêm Secret `APIFY_TOKEN` trên GitHub ở Bước 4.
-
-#### Tùy chọn AI lọc bài bằng Gemini (`GEMINI_API_KEY`)
-- Nếu muốn bật lớp phân loại phụ bằng Gemini, đổi `"gemini": { "enabled": true, "model": "gemini-2.5-flash" }` trong `config.json` và thêm Secret `GEMINI_API_KEY`.
+1. **Kênh miễn phí AppYouth UEL (`appyouth_uel`) — quét 10 phút/lần không tốn credit:**
+   - Nguồn `uel_appyouth_api` gọi trực tiếp API công khai của Cổng Hoạt động Tuổi trẻ UEL (`appyouth.uel.edu.vn`), tự động lấy điểm rèn luyện (`+ĐRL`), ngày CTXH, đơn vị tổ chức và hạn đăng ký (`end_time`).
+   - Mặc định `skip_full: true` để bỏ qua các sự kiện đã đầy chỗ (`full`), kết thúc (`ended`) hoặc đã đóng (`closed`).
+2. **Lọc hạn nộp (`deadline >= hôm nay`) & Xoay vòng theo lô (`batch_size`) cho 53 Fanpage:**
+   - **Lọc hạn nộp thông minh:** Bot tự động loại bỏ bài viết đã hết hạn đăng ký (cả theo `end_time` từ AppYouth lẫn ngày hạn nộp trích xuất trong nội dung bài Facebook, bỏ qua các chuỗi dễ nhầm như `24/7` hay mốc kỷ niệm lịch sử). Những bài đăng từ vài ngày trước nhưng **vẫn còn hạn nộp trong tương lai** sẽ không bị bỏ sót bởi `max_post_age_hours`.
+   - **Xoay vòng theo lô (`batch_size`):** 53 Fanpage được chia thành 2 nhóm trong `config.json`:
+     - `uel_apify_priority` (11 page trọng điểm của Trường, Đoàn - Hội, CTXH, SV5T...): quét `batch_size: 4` page/lần mỗi `360` phút (6 giờ).
+     - `uel_apify_clubs_faculties` (42 page Khoa, Liên chi hội & CLB): quét `batch_size: 6` page/lần mỗi `720` phút (12 giờ).
+   - Con trỏ xoay vòng được lưu tại `source_cursors` trong `state/seen_posts.json`, giúp quét đều cả 53 page mà vẫn nằm gọn trong gói **Apify Free \$5/tháng** (cần thêm Secret `APIFY_TOKEN` ở Bước 4).
+3. **Các phương án thay thế (khi muốn quét nhanh hơn hoặc hết credit Apify):**
+   - **Đổi Apify Actor rẻ hơn:** Trong `config.json`, đổi `"actor_id": "apify~facebook-posts-scraper"` sang actor tiết kiệm hơn như `"scraper_one~facebook-posts-scraper"` (hỗ trợ sẵn qua trường `actor_id`).
+   - **Dùng RSS miễn phí (RSSHub / FetchRSS / RSS.app):** Điền URL feed `.xml` vào các mục `uel_main_rss`, `uel_youth_rss` (hoặc thêm nguồn `type: "rss"` mới) và đặt `"enabled": true`.
+   - **Bật Gemini AI lọc sâu:** Đổi `"gemini": { "enabled": true, "model": "gemini-2.5-flash" }` trong `config.json` và thêm Secret `GEMINI_API_KEY` để AI kiểm tra lại ngữ cảnh (còn mở đăng ký hay bài tổng kết/recap) và tóm tắt gọn gàng hơn.
 
 ---
 

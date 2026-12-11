@@ -7,10 +7,10 @@ import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 from typing import Optional
-from zoneinfo import ZoneInfo
 
+from src.deadline import resolve_vn_tz
 from src.models import MatchResult, PostItem
 
 try:
@@ -23,10 +23,34 @@ logger = logging.getLogger(__name__)
 
 def _resolve_timezone(tz_name: str):
     """Resolve timezone safely on Windows without tzdata."""
+    return resolve_vn_tz(tz_name)
+
+
+def _format_number(value: object) -> Optional[str]:
     try:
-        return ZoneInfo(tz_name)
-    except Exception:
-        return timezone(timedelta(hours=7))
+        num = float(value)  # type: ignore[arg-type]
+    except (TypeError, ValueError):
+        return None
+    if num <= 0:
+        return None
+    return str(int(num)) if num.is_integer() else f"{num:g}"
+
+
+def _format_benefits_line(post: PostItem) -> Optional[str]:
+    if not isinstance(post.extra_meta, dict):
+        return None
+    drl_pts = _format_number(post.extra_meta.get("drl_points"))
+    drl_crit = str(post.extra_meta.get("drl_criteria") or "").strip()
+    ctxh = _format_number(post.extra_meta.get("ctxh_days"))
+
+    parts: list[str] = []
+    if drl_pts:
+        parts.append(f"+{drl_pts} ĐRL ({drl_crit})" if drl_crit else f"+{drl_pts} ĐRL")
+    if ctxh:
+        parts.append(f"+{ctxh} ngày CTXH")
+    if not parts:
+        return None
+    return f"⭐ Quyền lợi: {', '.join(parts)}"
 
 
 def _norm_compare(text: str) -> str:
@@ -67,6 +91,14 @@ def format_facebook_post(
         lines.append(summary)
     elif title:
         lines.append(f"📝 {title}")
+
+    benefits_line = _format_benefits_line(post)
+    if benefits_line or match.deadline_str:
+        lines.append("")
+        if benefits_line:
+            lines.append(benefits_line)
+        if match.deadline_str:
+            lines.append(f"⏳ Hạn chót: {match.deadline_str}")
 
     if match.matched_keywords:
         lines.append("")

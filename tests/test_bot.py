@@ -6,8 +6,9 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
+from src.deadline import check_post_deadline
 from src.facebook_publisher import FacebookPagePublisher, format_facebook_post
-from src.fetchers import fetch_source, parse_html_links, parse_rss_xml
+from src.fetchers import _parse_appyouth_events, fetch_source, parse_html_links, parse_rss_xml
 from src.main import run_bot
 from src.matcher import classify_post, normalize_text
 from src.models import MatchResult, PostItem, canonicalize_url, make_post_id
@@ -286,6 +287,93 @@ class TestFetchers(unittest.TestCase):
             ],
         )
 
+    @patch("src.fetchers._http_post_json")
+    def test_fetch_source_apify_custom_actor_id(self, mock_post_json):
+        mock_post_json.return_value = []
+        src_cfg = {
+            "id": "uel_apify_custom",
+            "name": "Custom Actor",
+            "type": "apify_facebook",
+            "actor_id": "scraper_one/facebook-posts-scraper",
+            "page_urls": ["https://www.facebook.com/uel.edu.vn"],
+            "results_limit": 1,
+            "enabled": True,
+        }
+        fetch_source(src_cfg, apify_token="apify_secret")
+        args, _ = mock_post_json.call_args
+        self.assertEqual(
+            args[0],
+            "https://api.apify.com/v2/acts/scraper_one~facebook-posts-scraper/run-sync-get-dataset-items",
+        )
+
+    @patch("src.fetchers._http_get")
+    def test_fetch_source_appyouth_uel(self, mock_http_get):
+        mock_http_get.return_value = json.dumps(
+            {
+                "success": True,
+                "data": {
+                    "events": [
+                        {
+                            "id": "101",
+                            "event_name": "Hội thảo <b>Kỹ năng số</b>",
+                            "creator_unit": "Hội Sinh viên UEL",
+                            "diem_ren_luyen": 2,
+                            "drl_criteria": "Mục 2.1",
+                            "ctxh_days": 0.5,
+                            "location": "Hội trường A",
+                            "end_time": "2026-06-15 17:30:00",
+                            "status": "open",
+                            "is_history": False,
+                            "share_link": "https://appyouth.uel.edu.vn/hoatdong/?event_id=101&fbclid=xyz",
+                            "description": "<p>Đăng ký tham gia ngay!</p>",
+                        },
+                        {
+                            "id": "102",
+                            "event_name": "Hoạt động đã đầy",
+                            "fanpage_name": "CLB UEL",
+                            "diem_ren_luyen": 3,
+                            "end_time": "2026-06-20 00:00:00",
+                            "status": "full",
+                            "is_history": False,
+                        },
+                    ]
+                },
+            }
+        )
+        src_cfg = {
+            "id": "uel_appyouth_api",
+            "name": "AppYouth UEL",
+            "type": "appyouth_uel",
+            "skip_full": True,
+            "enabled": True,
+        }
+        posts = fetch_source(src_cfg)
+        self.assertEqual(len(posts), 2)
+        p1, p2 = posts
+        self.assertEqual(p1.source_name, "AppYouth UEL - Hội Sinh viên UEL")
+        self.assertEqual(p1.title, "Hội thảo Kỹ năng số")
+        self.assertEqual(p1.url, "https://appyouth.uel.edu.vn/hoatdong?event_id=101")
+        self.assertIsNone(p1.published_at)
+        self.assertEqual(p1.deadline_at, datetime(2026, 6, 15, 10, 30, tzinfo=timezone.utc))
+        self.assertTrue(p1.has_time_in_deadline)
+        self.assertFalse(p1.is_expired_flag)
+        self.assertIn("+2 ĐRL (Mục 2.1)", p1.content)
+        self.assertIn("Hội trường A", p1.content)
+        self.assertEqual(p1.extra_meta["drl_points"], 2)
+
+        self.assertEqual(p2.source_name, "AppYouth UEL - CLB UEL")
+        self.assertFalse(p2.has_time_in_deadline)
+        self.assertTrue(p2.is_expired_flag)
+
+        # When skip_full=False, status='full' is not marked expired
+        posts_keep_full = _parse_appyouth_events(
+            json.loads(mock_http_get.return_value),
+            source_id="uel_appyouth_api",
+            source_name="AppYouth UEL",
+            skip_full=False,
+        )
+        self.assertFalse(posts_keep_full[1].is_expired_flag)
+
 
 class TestMatcher(unittest.TestCase):
     def test_normalize_text_vietnamese_unicode(self):
@@ -353,6 +441,95 @@ class TestMatcher(unittest.TestCase):
         self.assertIn("drl", res.categories)
 
 
+class TestDeadline(unittest.TestCase):
+    def test_expired_full_date_rejected(self):
+        now = datetime(2026, 6, 10, 3, 0, tzinfo=timezone.utc)  # 10:00 VN
+        post = _make_post_item(
+            title="Hội thảo cộng ĐRL",
+            content="Hạn đăng ký: 05/06/2026 tại link bên dưới.",
+        )
+        expired, deadline_str, _ = check_post_deadline(post, now=now)
+        self.assertTrue(expired)
+        self.assertEqual(deadline_str, "05/06/2026")
+
+    def test_today_date_accepted(self):
+        now = datetime(2026, 6, 10, 12, 0, tzinfo=timezone.utc)  # 19:00 VN on 10/06/2026
+        post = _make_post_item(
+            title="Minigame UEL",
+            content="Tham gia đến 10/06/2026 để nhận quà.",
+        )
+        expired, deadline_str, _ = check_post_deadline(post, now=now)
+        self.assertFalse(expired)
+        self.assertEqual(deadline_str, "10/06/2026")
+
+    def test_future_day_month_accepted(self):
+        now = datetime(2026, 6, 10, 3, 0, tzinfo=timezone.utc)
+        post = _make_post_item(
+            title="Cuộc thi học thuật UEL",
+            content="Hạn nộp bài: 20/06 nhé các bạn!",
+        )
+        expired, deadline_str, _ = check_post_deadline(post, now=now)
+        self.assertFalse(expired)
+        self.assertEqual(deadline_str, "20/06/2026")
+
+    def test_closed_or_recap_phrase_rejected(self):
+        now = datetime(2026, 6, 10, 3, 0, tzinfo=timezone.utc)
+        post_closed = _make_post_item(
+            title="Thông báo sự kiện UEL",
+            content="BTC thông báo đã đóng form đăng ký, hẹn gặp lại.",
+        )
+        expired_closed, _, _ = check_post_deadline(post_closed, now=now)
+        self.assertTrue(expired_closed)
+
+        post_recap = _make_post_item(
+            title="[Recap] Hội thảo kỹ năng UEL",
+            content="Cảm ơn các bạn đã tham gia cộng điểm rèn luyện.",
+        )
+        expired_recap, _, _ = check_post_deadline(post_recap, now=now)
+        self.assertTrue(expired_recap)
+
+    def test_24_7_and_anniversary_range_not_misparsed(self):
+        now = datetime(2026, 12, 20, 3, 0, tzinfo=timezone.utc)
+        post = _make_post_item(
+            title="Minigame kỷ niệm ngày truyền thống (19/12/1946-19/12/2026)",
+            content="Hỗ trợ sinh viên 24/7, tham gia minigame nhận quà.",
+        )
+        expired, deadline_str, _ = check_post_deadline(post, now=now)
+        self.assertFalse(expired)
+        self.assertIsNone(deadline_str)
+
+    def test_appyouth_is_expired_flag_and_open_future_end_time(self):
+        now = datetime(2026, 6, 10, 3, 0, tzinfo=timezone.utc)
+        ended_post = PostItem(
+            id="ay_ended",
+            source_id="uel_appyouth_api",
+            source_name="AppYouth UEL - HSV",
+            title="Sự kiện đã hết slot",
+            content="+2 ĐRL",
+            url="https://appyouth.uel.edu.vn/hoatdong?event_id=1",
+            deadline_at=datetime(2026, 6, 20, 10, 0, tzinfo=timezone.utc),
+            has_time_in_deadline=True,
+            is_expired_flag=True,
+        )
+        expired_flag, _, _ = check_post_deadline(ended_post, now=now)
+        self.assertTrue(expired_flag)
+
+        open_post = PostItem(
+            id="ay_open",
+            source_id="uel_appyouth_api",
+            source_name="AppYouth UEL - HSV",
+            title="Sự kiện đang mở",
+            content="+2 ĐRL",
+            url="https://appyouth.uel.edu.vn/hoatdong?event_id=2",
+            deadline_at=datetime(2026, 6, 20, 10, 0, tzinfo=timezone.utc),
+            has_time_in_deadline=True,
+            is_expired_flag=False,
+        )
+        expired_open, deadline_str, _ = check_post_deadline(open_post, now=now)
+        self.assertFalse(expired_open)
+        self.assertEqual(deadline_str, "17:00 20/06/2026")
+
+
 class TestFacebookPublisher(unittest.TestCase):
     def test_format_facebook_post_contains_badges_vn_time_url_summary(self):
         pub_dt = datetime(2026, 5, 1, 1, 30, tzinfo=timezone.utc)
@@ -378,6 +555,44 @@ class TestFacebookPublisher(unittest.TestCase):
         self.assertIn("UTC+7", text)
         self.assertIn("https://www.facebook.com/uel.edu.vn/posts/999", text)
         self.assertIn("Minigame chào hè UEL", text)
+
+    @patch("src.fetchers._http_get")
+    def test_appyouth_fetch_classify_and_format_shows_drl_and_deadline(self, mock_http_get):
+        mock_http_get.return_value = json.dumps(
+            {
+                "success": True,
+                "data": {
+                    "events": [
+                        {
+                            "id": "555",
+                            "event_name": "Workshop AI cho sinh viên UEL",
+                            "creator_unit": "Đoàn Thanh niên UEL",
+                            "diem_ren_luyen": 2,
+                            "drl_criteria": "Mục 3.1",
+                            "location": "P.B1.203",
+                            "end_time": "2026-06-25 17:00:00",
+                            "status": "open",
+                            "is_history": False,
+                            "share_link": "https://appyouth.uel.edu.vn/hoatdong/?event_id=555",
+                            "description": "Tham gia để nhận điểm rèn luyện.",
+                        }
+                    ]
+                },
+            }
+        )
+        posts = fetch_source(
+            {"id": "uel_appyouth_api", "name": "AppYouth UEL", "type": "appyouth_uel"}
+        )
+        self.assertEqual(len(posts), 1)
+        now = datetime(2026, 6, 10, 3, 0, tzinfo=timezone.utc)
+        match = classify_post(posts[0], DEFAULT_KEYWORDS, now=now)
+        self.assertTrue(match.matched)
+        self.assertIn("drl", match.categories)
+        self.assertEqual(match.deadline_str, "17:00 25/06/2026")
+
+        formatted = format_facebook_post(posts[0], match, tz_name="Asia/Ho_Chi_Minh")
+        self.assertIn("+2 ĐRL", formatted)
+        self.assertIn("⏳ Hạn chót: 17:00 25/06/2026", formatted)
 
     def test_publisher_dry_run_makes_no_http_call(self):
         publisher = FacebookPagePublisher(
@@ -552,6 +767,104 @@ class TestRunBotEndToEnd(unittest.TestCase):
         saved = json.loads(self.state_path.read_text(encoding="utf-8"))
         self.assertNotIn(p1.id, saved["seen_posts"])
         self.assertIn(p2.id, saved["seen_posts"])
+
+    def test_round_robin_batch_size_cursor_advances_and_wraps(self):
+        cfg = json.loads(self.config_path.read_text(encoding="utf-8"))
+        cfg["sources"] = [
+            {
+                "id": "uel_apify_rr",
+                "name": "Round Robin Pages",
+                "type": "apify_facebook",
+                "page_urls": [
+                    "https://www.facebook.com/page0",
+                    "https://www.facebook.com/page1",
+                    "https://www.facebook.com/page2",
+                    "https://www.facebook.com/page3",
+                    "https://www.facebook.com/page4",
+                ],
+                "batch_size": 2,
+                "min_interval_minutes": 10,
+                "enabled": True,
+            }
+        ]
+        self.config_path.write_text(json.dumps(cfg), encoding="utf-8")
+
+        seen_batches: list[list[str]] = []
+
+        def fake_fetcher(src, **_kw):
+            seen_batches.append(list(src["page_urls"]))
+            return []
+
+        mock_pub = MagicMock()
+        base_now = datetime(2026, 6, 10, 3, 0, tzinfo=timezone.utc)
+
+        # Run 1: cursor 0 -> [page0, page1], next cursor = 2
+        run_bot(
+            config_path=str(self.config_path),
+            state_path=str(self.state_path),
+            now=base_now,
+            fetcher=fake_fetcher,
+            publisher=mock_pub,
+        )
+        saved1 = json.loads(self.state_path.read_text(encoding="utf-8"))
+        self.assertEqual(saved1["source_cursors"]["uel_apify_rr"], 2)
+
+        # Run 2: cursor 2 -> [page2, page3], next cursor = 4
+        run_bot(
+            config_path=str(self.config_path),
+            state_path=str(self.state_path),
+            now=base_now + timedelta(minutes=15),
+            fetcher=fake_fetcher,
+            publisher=mock_pub,
+        )
+        saved2 = json.loads(self.state_path.read_text(encoding="utf-8"))
+        self.assertEqual(saved2["source_cursors"]["uel_apify_rr"], 4)
+
+        # Run 3: cursor 4 -> wraps around [page4, page0], next cursor = 1
+        run_bot(
+            config_path=str(self.config_path),
+            state_path=str(self.state_path),
+            now=base_now + timedelta(minutes=30),
+            fetcher=fake_fetcher,
+            publisher=mock_pub,
+        )
+        saved3 = json.loads(self.state_path.read_text(encoding="utf-8"))
+        self.assertEqual(saved3["source_cursors"]["uel_apify_rr"], 1)
+
+        self.assertEqual(
+            seen_batches,
+            [
+                ["https://www.facebook.com/page0", "https://www.facebook.com/page1"],
+                ["https://www.facebook.com/page2", "https://www.facebook.com/page3"],
+                ["https://www.facebook.com/page4", "https://www.facebook.com/page0"],
+            ],
+        )
+
+    def test_ongoing_5_day_old_post_with_future_deadline_not_skipped(self):
+        now = datetime(2026, 6, 10, 3, 0, tzinfo=timezone.utc)
+        ongoing_post = _make_post_item(
+            source_id="uel_test_rss",
+            source_name="Test UEL RSS",
+            title="Cuộc thi cộng ĐRL UEL 2026",
+            content="Tham gia cộng điểm rèn luyện. Hạn đăng ký: 25/06/2026.",
+            url="https://www.uel.edu.vn/posts/ongoing-5d",
+            published_at=now - timedelta(days=5),
+        )
+        mock_pub = MagicMock()
+        mock_pub.publish_post.return_value = {"id": "fb_ongoing_ok"}
+
+        stats = run_bot(
+            config_path=str(self.config_path),
+            state_path=str(self.state_path),
+            now=now,
+            fetcher=lambda _src, **_kw: [ongoing_post],
+            publisher=mock_pub,
+        )
+
+        self.assertEqual(stats["skipped_old"], 0)
+        self.assertEqual(stats["skipped_expired"], 0)
+        self.assertEqual(stats["published"], 1)
+        mock_pub.publish_post.assert_called_once()
 
 
 if __name__ == "__main__":

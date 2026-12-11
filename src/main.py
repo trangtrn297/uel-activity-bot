@@ -9,6 +9,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Callable, Optional
 
+from src.deadline import check_post_deadline
 from src.facebook_publisher import FacebookPagePublisher, format_facebook_post
 from src.fetchers import fetch_source
 from src.matcher import classify_post
@@ -126,6 +127,7 @@ def run_bot(
         "matched": 0,
         "published": 0,
         "skipped_old": 0,
+        "skipped_expired": 0,
         "errors": 0,
         "state_saved": False,
     }
@@ -148,9 +150,21 @@ def run_bot(
             logger.debug("Skipping source %s (cooldown active)", source_id)
             continue
 
+        page_urls = source.get("page_urls")
+        batch_size = int(source.get("batch_size") or 0)
+        fetch_cfg = source
+        cursor_next: Optional[int] = None
+        if isinstance(page_urls, list) and batch_size > 0 and len(page_urls) > batch_size:
+            cursor = state.get_cursor(source_id) % len(page_urls)
+            batch = (page_urls + page_urls)[cursor : cursor + batch_size]
+            fetch_cfg = {**source, "page_urls": batch}
+            cursor_next = (cursor + batch_size) % len(page_urls)
+
         try:
-            posts = _invoke_fetcher(fetcher, source, apify_token, timeout)
+            posts = _invoke_fetcher(fetcher, fetch_cfg, apify_token, timeout)
             state.mark_polled(source_id, min_interval, now)
+            if cursor_next is not None and not dry_run:
+                state.set_cursor(source_id, cursor_next)
             stats["sources_polled"] += 1
             stats["posts_fetched"] += len(posts)
             fetched_posts.extend(posts)
@@ -170,9 +184,21 @@ def run_bot(
                 state.mark_seen(post, now)
             continue
 
+        is_expired, deadline_str, _ = check_post_deadline(
+            post, now=now, tz_name=tz_name
+        )
+        if is_expired:
+            stats["skipped_expired"] += 1
+            if not dry_run:
+                state.mark_seen(post, now)
+            continue
+
         if post.published_at is not None:
             post_dt = _to_utc(post.published_at)
-            if (now - post_dt) > timedelta(hours=max_post_age_hours):
+            effective_max_age = (
+                max(max_post_age_hours, 14 * 24) if deadline_str else max_post_age_hours
+            )
+            if (now - post_dt) > timedelta(hours=effective_max_age):
                 stats["skipped_old"] += 1
                 if not dry_run:
                     state.mark_seen(post, now)
@@ -185,6 +211,8 @@ def run_bot(
             use_gemini=use_gemini,
             gemini_model=gemini_model,
             timeout=timeout,
+            now=now,
+            tz_name=tz_name,
         )
 
         if not match.matched:

@@ -54,10 +54,13 @@ class StateStore:
                 if isinstance(loaded, dict):
                     seen = loaded.get("seen_posts")
                     polls = loaded.get("source_last_poll")
+                    cursors = loaded.get("source_cursors")
                     if isinstance(seen, dict):
                         self._data["seen_posts"] = seen
                     if isinstance(polls, dict):
                         self._data["source_last_poll"] = polls
+                    if isinstance(cursors, dict):
+                        self._data["source_cursors"] = cursors
 
     def is_seen(self, post_id: str) -> bool:
         """Return True if post_id has already been recorded."""
@@ -91,6 +94,19 @@ class StateStore:
         if min_interval_minutes <= 15:
             return
         self._data["source_last_poll"][source_id] = _to_utc_iso(now)
+
+    def get_cursor(self, source_id: str) -> int:
+        """Return the round-robin batch cursor for a source (defaults to 0)."""
+        cursors = self._data.get("source_cursors", {})
+        try:
+            return max(0, int(cursors.get(source_id, 0)))
+        except (TypeError, ValueError):
+            return 0
+
+    def set_cursor(self, source_id: str, cursor: int) -> None:
+        """Persist the round-robin batch cursor for a source."""
+        cursors = self._data.setdefault("source_cursors", {})
+        cursors[source_id] = max(0, int(cursor))
 
     def prune(self, max_items: int, retention_days: int, now: datetime) -> None:
         """Drop expired seen_posts entries and cap total entries to max_items."""
