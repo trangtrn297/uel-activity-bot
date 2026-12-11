@@ -35,7 +35,11 @@
       "tuổi trẻ uel",
       "link điểm danh",
       "cộng 5 điểm",
-      "cộng 3 điểm"
+      "cộng 3 điểm",
+      "sinh viên 5 tốt",
+      "sv5t",
+      "form đăng ký",
+      "điểm danh sự kiện"
     ],
     "exclude": [
       "tuyển dụng",
@@ -65,12 +69,17 @@
     },
     {
       "id": "uel_apify_fb",
-      "name": "Fanpage UEL (Apify)",
+      "name": "Fanpage UEL & Hội Sinh viên UEL (Apify)",
       "type": "apify_facebook",
       "url": "https://www.facebook.com/uel.edu.vn",
-      "results_limit": 10,
+      "page_urls": [
+        "https://www.facebook.com/uel.edu.vn",
+        "https://www.facebook.com/hsvkinhteluat"
+      ],
+      "results_limit": 5,
       "min_interval_minutes": 120,
-      "enabled": false
+      "timeout": 180,
+      "enabled": true
     },
     {
       "id": "uel_website_html",

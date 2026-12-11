@@ -249,6 +249,43 @@ class TestFetchers(unittest.TestCase):
         self.assertEqual(posts[0].title, "Minigame UEL 2026")
         mock_http_get.assert_called_once()
 
+    @patch("src.fetchers._http_post_json")
+    def test_fetch_source_apify_multipage_and_timeout(self, mock_post_json):
+        mock_post_json.return_value = [
+            {
+                "postId": "98765",
+                "facebookUrl": "https://www.facebook.com/hsvkinhteluat/posts/98765/?fbclid=abc",
+                "pageName": "Hội Sinh viên UEL",
+                "text": "Tham gia minigame nhận quà và cộng điểm rèn luyện nhé!",
+                "time": "2026-05-01T08:00:00.000Z",
+            }
+        ]
+        src_cfg = {
+            "id": "uel_apify_fb",
+            "name": "Fanpage UEL & Hội Sinh viên UEL (Apify)",
+            "type": "apify_facebook",
+            "page_urls": [
+                "https://www.facebook.com/uel.edu.vn",
+                "https://www.facebook.com/hsvkinhteluat",
+            ],
+            "results_limit": 5,
+            "timeout": 180,
+            "enabled": True,
+        }
+        posts = fetch_source(src_cfg, apify_token="apify_secret", timeout=20)
+        self.assertEqual(len(posts), 1)
+        self.assertEqual(posts[0].source_name, "Hội Sinh viên UEL")
+        self.assertEqual(posts[0].url, "https://www.facebook.com/hsvkinhteluat/posts/98765")
+        _, kwargs = mock_post_json.call_args
+        self.assertEqual(kwargs["timeout"], 180)
+        self.assertEqual(
+            kwargs["payload"]["startUrls"],
+            [
+                {"url": "https://www.facebook.com/uel.edu.vn"},
+                {"url": "https://www.facebook.com/hsvkinhteluat"},
+            ],
+        )
+
 
 class TestMatcher(unittest.TestCase):
     def test_normalize_text_vietnamese_unicode(self):

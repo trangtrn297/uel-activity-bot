@@ -489,10 +489,15 @@ def _apify_items_to_posts(
         if not isinstance(entry, dict):
             continue
         raw_url = str(
-            entry.get("url") or entry.get("postUrl") or entry.get("topLevelUrl") or ""
+            entry.get("url")
+            or entry.get("postUrl")
+            or entry.get("topLevelUrl")
+            or entry.get("facebookUrl")
+            or ""
         ).strip()
         raw_id_val = entry.get("postId") or entry.get("id")
         raw_id = str(raw_id_val).strip() if raw_id_val is not None and str(raw_id_val).strip() else None
+        item_source_name = str(entry.get("pageName") or "").strip() or source_name
 
         raw_text = str(
             entry.get("text") or entry.get("message") or entry.get("postText") or ""
@@ -504,7 +509,7 @@ def _apify_items_to_posts(
             first_line = next((line.strip() for line in raw_text.splitlines() if line.strip()), "")
             title = first_line[:120]
         else:
-            title = f"{source_name} post"
+            title = f"{item_source_name} post"
 
         content = _WHITESPACE_RE.sub(" ", raw_text).strip()
         published_at = _parse_datetime(
@@ -517,7 +522,7 @@ def _apify_items_to_posts(
             PostItem(
                 id=post_id,
                 source_id=source_id,
-                source_name=source_name,
+                source_name=item_source_name,
                 title=title,
                 content=content,
                 url=canon_url,
@@ -536,9 +541,9 @@ def fetch_source(
     source_id = str(source["id"])
     source_name = str(source.get("name") or source_id)
     source_type = source.get("type")
-    source_url = str(source["url"])
 
     if source_type == "rss":
+        source_url = str(source["url"])
         xml_text = _http_get(source_url, timeout=timeout)
         return parse_rss_xml(xml_text=xml_text, source_id=source_id, source_name=source_name)
 
@@ -549,15 +554,25 @@ def fetch_source(
                 "Skipping Apify Facebook source %s: missing APIFY_TOKEN", source_id
             )
             return []
+        raw_urls = source.get("page_urls")
+        if isinstance(raw_urls, list) and raw_urls:
+            start_urls = [{"url": str(u).strip()} for u in raw_urls if str(u).strip()]
+        else:
+            fallback_url = str(source.get("url") or "").strip()
+            start_urls = [{"url": fallback_url}] if fallback_url else []
+        if not start_urls:
+            raise ValueError(f"Apify Facebook source {source_id} has no url or page_urls")
+
+        apify_timeout = max(timeout, int(source.get("timeout", 180)))
         payload = {
-            "startUrls": [{"url": source_url}],
+            "startUrls": start_urls,
             "resultsLimit": int(source.get("results_limit", 10)),
         }
         dataset_items = _http_post_json(
             _APIFY_FACEBOOK_ENDPOINT,
             payload=payload,
             headers={"Authorization": f"Bearer {token}"},
-            timeout=timeout,
+            timeout=apify_timeout,
         )
         return _apify_items_to_posts(
             dataset_items=dataset_items,
@@ -566,6 +581,7 @@ def fetch_source(
         )
 
     if source_type == "html":
+        source_url = str(source["url"])
         html_text = _http_get(source_url, timeout=timeout)
         return parse_html_links(
             html_text=html_text,
