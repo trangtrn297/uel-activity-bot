@@ -1,0 +1,101 @@
+{
+  "timezone": "Asia/Ho_Chi_Minh",
+  "graph_api_version": "v22.0",
+  "max_post_age_hours": 48,
+  "max_posts_per_run": 5,
+  "state_retention_days": 60,
+  "state_max_items": 1000,
+  "gemini": {
+    "enabled": false,
+    "model": "gemini-2.5-flash"
+  },
+  "keywords": {
+    "minigame": [
+      "minigame",
+      "mini game",
+      "giveaway",
+      "tặng quà",
+      "bốc thăm",
+      "vòng quay may mắn",
+      "đoán đúng",
+      "trúng thưởng",
+      "săn quà",
+      "rinh quà",
+      "quà tặng"
+    ],
+    "drl": [
+      "điểm rèn luyện",
+      "đrl",
+      "cộng điểm",
+      "cộng đrl",
+      "tích lũy điểm",
+      "minh chứng điểm rèn luyện",
+      "ghi nhận điểm rèn luyện",
+      "appyouth",
+      "tuổi trẻ uel",
+      "link điểm danh",
+      "cộng 5 điểm",
+      "cộng 3 điểm"
+    ],
+    "exclude": [
+      "tuyển dụng",
+      "việc làm",
+      "thực tập",
+      "bán hàng",
+      "thanh lý",
+      "pass đồ"
+    ]
+  },
+  "sources": [
+    {
+      "id": "uel_main_rss",
+      "name": "Fanpage Trường ĐH Kinh tế - Luật (UEL)",
+      "type": "rss",
+      "url": "https://rss.app/feeds/REPLACE_WITH_UEL_PAGE_FEED.xml",
+      "min_interval_minutes": 10,
+      "enabled": false
+    },
+    {
+      "id": "uel_youth_rss",
+      "name": "Đoàn - Hội UEL (Tuổi trẻ UEL)",
+      "type": "rss",
+      "url": "https://rss.app/feeds/REPLACE_WITH_YOUTH_UEL_FEED.xml",
+      "min_interval_minutes": 10,
+      "enabled": false
+    },
+    {
+      "id": "uel_apify_fb",
+      "name": "Fanpage UEL (Apify)",
+      "type": "apify_facebook",
+      "url": "https://www.facebook.com/uel.edu.vn",
+      "results_limit": 10,
+      "min_interval_minutes": 120,
+      "enabled": false
+    },
+    {
+      "id": "uel_website_html",
+      "name": "Website UEL (uel.edu.vn)",
+      "type": "html",
+      "url": "https://www.uel.edu.vn/",
+      "link_selector": "a[href]",
+      "url_include_patterns": [
+        "uel.edu.vn"
+      ],
+      "min_interval_minutes": 30,
+      "enabled": true
+    },
+    {
+      "id": "uel_appyouth_html",
+      "name": "Cổng Hoạt động Tuổi trẻ UEL",
+      "type": "html",
+      "url": "https://appyouth.uel.edu.vn/hoatdong/",
+      "link_selector": "a[href]",
+      "url_include_patterns": [
+        "hoatdong",
+        "uel.edu.vn"
+      ],
+      "min_interval_minutes": 30,
+      "enabled": false
+    }
+  ]
+}
