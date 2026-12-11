@@ -12,6 +12,12 @@
       "title": "CHÚC MỪNG TÂN PHÓ GIÁO SƯ 2025: PGS.TS LÊ ĐỨC QUANG TÚ",
       "url": "https://www.facebook.com/KhoaTCNH.UEL/posts/pfbid02MZUbirCYjSJYcsNdJH3AVxUsw96LTwiUhYpA87qJZsfLpFdYJkr28CnNT2n8HRQ9l"
     },
+    "0c5ed6057d6ca357": {
+      "first_seen_at": "2026-12-11T15:18:40.604974+00:00",
+      "source_id": "uel_apify_priority",
+      "title": "THỜI ĐẠI AI: CƠ HỘI NÀO CHO NGƯỜI TRẺ NGÀNH TÀI CHÍNH?",
+      "url": "https://www.facebook.com/uel.edu.vn/posts/pfbid02Dqc5QUPheiRdxLvp4cEwWodoUMFuM6FfyziYZLXEwwNrKcJr8eTeMBdoRmjhAsvEl"
+    },
     "100c4494113987b7": {
       "first_seen_at": "2026-12-11T15:02:15.389732+00:00",
       "source_id": "uel_appyouth_api",
@@ -144,6 +150,12 @@
       "title": "Chương trình đào tạo nội bộ - Hội thảo khoa học kết hợp nghỉ mát RECHARGE & CONNECT đợt 2-2026",
       "url": "https://www.uel.edu.vn/chuong-trinh-dao-tao-noi-bo-hoi-thao-khoa-hoc-ket-hop-nghi-mat-recharge-connect-dot-2-2026"
     },
+    "628129298f346ba8": {
+      "first_seen_at": "2026-12-11T15:18:40.604974+00:00",
+      "source_id": "uel_apify_priority",
+      "title": "📢 [THÔNG BÁO GIA HẠN THỜI GIAN NHẬN BÀI DỰ THI “TIẾP NỐI DI SẢN”] ⏳",
+      "url": "https://www.facebook.com/youth.uel/posts/pfbid02eTrcbS6UYaQi4QJsNncsavngs9wmjTX8V9UQKD2a79CYBZsswrtAes6c6Ttc74CRl"
+    },
     "63d644598e1e234a": {
       "first_seen_at": "2026-12-11T14:34:26.488611+00:00",
       "source_id": "uel_website_html",
@@ -191,6 +203,12 @@
       "source_id": "uel_apify_fb",
       "title": "THỜI ĐẠI AI: CƠ HỘI NÀO CHO NGƯỜI TRẺ NGÀNH TÀI CHÍNH?",
       "url": "https://www.facebook.com/uel.edu.vn/posts/pfbid02Dqc5QUPheiRdxLvp4cEwWodoUMFuM6FfyziYZLXEwwNrKcJr8eTeMBdoRmjhAsvEl"
+    },
+    "8ae39b272762d775": {
+      "first_seen_at": "2026-12-11T15:18:40.604974+00:00",
+      "source_id": "uel_apify_priority",
+      "title": "💙 [BÍ KÍP 5 TỐT - ELEMENTAL GATE: BEYOND THE SHIFT | TRI ÂN NHÀ TÀI TRỢ] 💙",
+      "url": "https://www.facebook.com/SV5T.UEL/posts/pfbid0GfCmkXXMcrnxK1KsTaGJTh535o26eGyoNdAVvHWiBnXHKYuejDtThn3cGdsGkdxTl"
     },
     "8b4151952f05553a": {
       "first_seen_at": "2026-12-11T14:34:26.488611+00:00",
@@ -393,11 +411,12 @@
   },
   "source_cursors": {
     "uel_apify_clubs_faculties": 6,
-    "uel_apify_priority": 0
+    "uel_apify_priority": 5
   },
   "source_last_poll": {
     "uel_apify_clubs_faculties": "2026-12-11T15:02:15.389732+00:00",
     "uel_apify_fb": "2026-12-11T14:34:26.488611+00:00",
-    "uel_website_html": "2026-12-11T14:34:26.488611+00:00"
+    "uel_apify_priority": "2026-12-11T15:18:40.604974+00:00",
+    "uel_website_html": "2026-12-11T15:18:40.604974+00:00"
   }
 }
