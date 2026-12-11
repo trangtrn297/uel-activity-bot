@@ -635,6 +635,30 @@ class TestFacebookPublisher(unittest.TestCase):
                 publisher.publish_post("Test post", link="https://uel.edu.vn/1")
             self.assertNotIn(secret, str(ctx.exception))
 
+    def test_publisher_omits_facebook_link_and_handles_1500_fallback(self):
+        publisher = FacebookPagePublisher(page_id="123456", page_access_token="TOK")
+        with patch.object(
+            publisher,
+            "_post_once",
+            return_value=(200, {"id": "123456_1"}),
+        ) as mock_post:
+            publisher.publish_post("Msg", link="https://www.facebook.com/youth.uel/posts/123")
+            _, payload = mock_post.call_args[0]
+            self.assertNotIn("link", payload)
+
+        with patch.object(
+            publisher,
+            "_post_once",
+            side_effect=[
+                (400, {"error": {"code": 1500, "message": "The url you supplied is invalid"}}),
+                (200, {"id": "123456_2"}),
+            ],
+        ) as mock_post_2:
+            res = publisher.publish_post("Msg", link="https://external.example.com/bad")
+            self.assertEqual(res["id"], "123456_2")
+            self.assertEqual(mock_post_2.call_count, 2)
+            self.assertNotIn("link", mock_post_2.call_args_list[1][0][1])
+
 
 class TestRunBotEndToEnd(unittest.TestCase):
     def setUp(self):

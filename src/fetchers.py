@@ -630,6 +630,8 @@ def _apify_items_to_posts(
     for entry in dataset_items:
         if not isinstance(entry, dict):
             continue
+        if entry.get("error"):
+            continue
         raw_url = str(
             entry.get("url")
             or entry.get("postUrl")
@@ -645,6 +647,8 @@ def _apify_items_to_posts(
             entry.get("text") or entry.get("message") or entry.get("postText") or ""
         ).strip()
         raw_title = str(entry.get("title") or "").strip()
+        if not raw_text and not raw_title:
+            continue
         if raw_title:
             title = _WHITESPACE_RE.sub(" ", raw_title)
         elif raw_text:

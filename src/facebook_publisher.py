@@ -114,6 +114,15 @@ def format_facebook_post(
     return "\n".join(lines)
 
 
+def _is_facebook_url(url: str) -> bool:
+    """Return True if url points to Facebook (which Graph API /feed rejects in link=)."""
+    try:
+        host = urllib.parse.urlsplit(url).netloc.lower()
+    except ValueError:
+        return False
+    return host == "facebook.com" or host.endswith(".facebook.com") or host == "fb.watch" or host == "fb.com"
+
+
 class FacebookPagePublisher:
     """Client for publishing posts to a Facebook Page via the Graph API."""
 
@@ -187,16 +196,34 @@ class FacebookPagePublisher:
             "message": message,
             "access_token": self.page_access_token,
         }
-        if link and link.strip():
+        if link and link.strip() and not _is_facebook_url(link.strip()):
             payload["link"] = link.strip()
 
         last_error: Optional[Exception] = None
+        stripped_link_fallback = False
 
         for attempt in range(self.max_retries):
             try:
                 status_code, body = self._post_once(url, payload)
                 if 200 <= status_code < 300:
                     return body
+
+                err_info = body.get("error") if isinstance(body, dict) else None
+                if (
+                    status_code == 400
+                    and "link" in payload
+                    and not stripped_link_fallback
+                    and isinstance(err_info, dict)
+                    and err_info.get("code") == 1500
+                ):
+                    logger.warning(
+                        "Facebook rejected link attachment (code 1500); retrying without link field"
+                    )
+                    payload.pop("link", None)
+                    stripped_link_fallback = True
+                    status_code, body = self._post_once(url, payload)
+                    if 200 <= status_code < 300:
+                        return body
 
                 err_msg = self._mask_token(
                     f"Facebook Graph API HTTP {status_code}: {body}"
