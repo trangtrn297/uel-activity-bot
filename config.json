@@ -79,9 +79,13 @@
         "https://www.facebook.com/HTPT.UEL",
         "https://www.facebook.com/hoisinhvienVietNamHCM"
       ],
-      "batch_size": 4,
+      "batch_size": 5,
       "results_limit": 1,
       "min_interval_minutes": 360,
+      "active_hours": {
+        "start": 6,
+        "end": 23
+      },
       "timeout": 180,
       "enabled": true
     },
@@ -135,9 +139,13 @@
         "https://www.facebook.com/duanthiennguyenlaxanh",
         "https://www.facebook.com/MarketingAllStarChallenge"
       ],
-      "batch_size": 6,
+      "batch_size": 7,
       "results_limit": 1,
-      "min_interval_minutes": 720,
+      "min_interval_minutes": 540,
+      "active_hours": {
+        "start": 6,
+        "end": 23
+      },
       "timeout": 180,
       "enabled": true
     },

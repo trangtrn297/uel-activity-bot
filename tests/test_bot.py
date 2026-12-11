@@ -890,6 +890,43 @@ class TestRunBotEndToEnd(unittest.TestCase):
         self.assertEqual(stats["published"], 1)
         mock_pub.publish_post.assert_called_once()
 
+    def test_active_hours_skips_night_and_polls_from_6am_vn(self):
+        cfg = json.loads(self.config_path.read_text(encoding="utf-8"))
+        cfg["sources"][0]["active_hours"] = {"start": 6, "end": 23}
+        cfg["sources"][0]["min_interval_minutes"] = 10
+        self.config_path.write_text(json.dumps(cfg), encoding="utf-8")
+
+        fetch_calls = []
+        mock_pub = MagicMock()
+
+        def fake_fetcher(src, **_kw):
+            fetch_calls.append(src["id"])
+            return []
+
+        # 02:00 VN = 19:00 UTC previous day -> skipped
+        night_utc = datetime(2026, 6, 9, 19, 0, tzinfo=timezone.utc)
+        stats_night = run_bot(
+            config_path=str(self.config_path),
+            state_path=str(self.state_path),
+            now=night_utc,
+            fetcher=fake_fetcher,
+            publisher=mock_pub,
+        )
+        self.assertEqual(stats_night["sources_polled"], 0)
+        self.assertEqual(len(fetch_calls), 0)
+
+        # 06:05 VN = 23:05 UTC previous day -> polled
+        morning_utc = datetime(2026, 6, 9, 23, 5, tzinfo=timezone.utc)
+        stats_morning = run_bot(
+            config_path=str(self.config_path),
+            state_path=str(self.state_path),
+            now=morning_utc,
+            fetcher=fake_fetcher,
+            publisher=mock_pub,
+        )
+        self.assertEqual(stats_morning["sources_polled"], 1)
+        self.assertEqual(len(fetch_calls), 1)
+
 
 if __name__ == "__main__":
     unittest.main()

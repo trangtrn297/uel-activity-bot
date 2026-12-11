@@ -9,7 +9,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Callable, Optional
 
-from src.deadline import check_post_deadline
+from src.deadline import check_post_deadline, resolve_vn_tz
 from src.facebook_publisher import FacebookPagePublisher, format_facebook_post
 from src.fetchers import fetch_source
 from src.matcher import classify_post
@@ -23,6 +23,29 @@ def _to_utc(dt: datetime) -> datetime:
     if dt.tzinfo is None:
         return dt.replace(tzinfo=timezone.utc)
     return dt.astimezone(timezone.utc)
+
+
+def _is_within_active_hours(source: dict, now: datetime, tz_name: str) -> bool:
+    """Return True if now (in tz_name) falls within source['active_hours'] window."""
+    active_hours = source.get("active_hours")
+    if not isinstance(active_hours, dict):
+        return True
+    try:
+        start = int(active_hours.get("start", 0)) % 24
+        end = int(active_hours.get("end", 24))
+    except (TypeError, ValueError):
+        return True
+
+    tz = resolve_vn_tz(tz_name)
+    hour_vn = _to_utc(now).astimezone(tz).hour
+    if end == 24:
+        return hour_vn >= start
+    end = end % 24
+    if start == end:
+        return True
+    if start < end:
+        return start <= hour_vn < end
+    return hour_vn >= start or hour_vn < end
 
 
 def _mask_secret(text: str, *secrets: Optional[str]) -> str:
@@ -145,6 +168,10 @@ def run_bot(
                 source.get("min_interval_minutes", default_min_interval),
             )
         )
+
+        if not _is_within_active_hours(source, now, tz_name):
+            logger.debug("Skipping source %s (outside active_hours)", source_id)
+            continue
 
         if not state.should_poll(source_id, min_interval, now):
             logger.debug("Skipping source %s (cooldown active)", source_id)
