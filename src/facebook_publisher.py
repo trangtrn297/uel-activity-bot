@@ -114,15 +114,6 @@ def format_facebook_post(
     return "\n".join(lines)
 
 
-def _is_facebook_url(url: str) -> bool:
-    """Return True if url points to Facebook (which Graph API /feed rejects in link=)."""
-    try:
-        host = urllib.parse.urlsplit(url).netloc.lower()
-    except ValueError:
-        return False
-    return host == "facebook.com" or host.endswith(".facebook.com") or host == "fb.watch" or host == "fb.com"
-
-
 class FacebookPagePublisher:
     """Client for publishing posts to a Facebook Page via the Graph API."""
 
@@ -183,6 +174,7 @@ class FacebookPagePublisher:
         message: str,
         link: Optional[str] = None,
         dry_run: bool = False,
+        link_candidates: Optional[list[str]] = None,
     ) -> dict:
         """Publish a post to the configured Facebook Page feed."""
         if dry_run:
@@ -192,38 +184,67 @@ class FacebookPagePublisher:
             raise RuntimeError("Missing Facebook page_id or page_access_token")
 
         url = f"https://graph.facebook.com/{self.graph_version}/{self.page_id}/feed"
-        payload: dict[str, str] = {
-            "message": message,
-            "access_token": self.page_access_token,
-        }
-        if link and link.strip() and not _is_facebook_url(link.strip()):
-            payload["link"] = link.strip()
+
+        candidate_queue: list[str] = []
+        for cand in (link_candidates or []):
+            cleaned = str(cand or "").strip()
+            if cleaned and cleaned not in candidate_queue:
+                candidate_queue.append(cleaned)
+        if link and link.strip():
+            cleaned_link = link.strip()
+            if cleaned_link not in candidate_queue:
+                candidate_queue.append(cleaned_link)
+
+        link_idx = 0
+        fallback_message_only = False
+
+        def _build_payload() -> dict[str, str]:
+            data: dict[str, str] = {
+                "message": message,
+                "access_token": self.page_access_token,
+            }
+            if not fallback_message_only and link_idx < len(candidate_queue):
+                data["link"] = candidate_queue[link_idx]
+            return data
 
         last_error: Optional[Exception] = None
-        stripped_link_fallback = False
 
         for attempt in range(self.max_retries):
             try:
-                status_code, body = self._post_once(url, payload)
-                if 200 <= status_code < 300:
-                    return body
-
-                err_info = body.get("error") if isinstance(body, dict) else None
-                if (
-                    status_code == 400
-                    and "link" in payload
-                    and not stripped_link_fallback
-                    and isinstance(err_info, dict)
-                    and err_info.get("code") == 1500
-                ):
-                    logger.warning(
-                        "Facebook rejected link attachment (code 1500); retrying without link field"
-                    )
-                    payload.pop("link", None)
-                    stripped_link_fallback = True
+                while True:
+                    payload = _build_payload()
                     status_code, body = self._post_once(url, payload)
                     if 200 <= status_code < 300:
+                        if "link" in payload:
+                            logger.info("Published Facebook post with link=%s", payload["link"])
+                        else:
+                            logger.info("Published Facebook post without link attachment (message-only fallback)")
                         return body
+
+                    err_info = body.get("error") if isinstance(body, dict) else None
+                    if (
+                        status_code == 400
+                        and "link" in payload
+                        and isinstance(err_info, dict)
+                        and err_info.get("code") == 1500
+                    ):
+                        rejected_link = payload["link"]
+                        if link_idx + 1 < len(candidate_queue):
+                            link_idx += 1
+                            logger.warning(
+                                "Facebook rejected link %s (code 1500); trying next share candidate %s",
+                                rejected_link,
+                                candidate_queue[link_idx],
+                            )
+                            continue
+                        if not fallback_message_only:
+                            fallback_message_only = True
+                            logger.warning(
+                                "Facebook rejected all link candidates (code 1500, last=%s); retrying without link field",
+                                rejected_link,
+                            )
+                            continue
+                    break
 
                 err_msg = self._mask_token(
                     f"Facebook Graph API HTTP {status_code}: {body}"

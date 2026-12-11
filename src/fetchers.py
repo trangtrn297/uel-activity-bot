@@ -664,6 +664,29 @@ def _apify_items_to_posts(
 
         canon_url = canonicalize_url(raw_url)
         post_id = make_post_id(source_id=source_id, raw_id=raw_id, url=canon_url, title=title)
+
+        post_id_num = str(entry.get("postId") or "").strip()
+        fb_page_id = str(entry.get("facebookId") or entry.get("pageId") or "").strip()
+        fb_page_url = str(entry.get("facebookUrl") or entry.get("inputUrl") or "").strip().rstrip("/")
+        top_level_url = canonicalize_url(str(entry.get("topLevelUrl") or "").strip())
+
+        share_candidates: list[str] = []
+        raw_candidates: list[str] = []
+        if fb_page_url.startswith("http") and "profile.php" not in fb_page_url and post_id_num.isdigit():
+            raw_candidates.append(f"{fb_page_url}/posts/{post_id_num}")
+        if top_level_url.startswith("http"):
+            raw_candidates.append(top_level_url)
+        if post_id_num.isdigit() and fb_page_id.isdigit():
+            raw_candidates.append(
+                f"https://www.facebook.com/permalink.php?story_fbid={post_id_num}&id={fb_page_id}"
+            )
+        if canon_url.startswith("http"):
+            raw_candidates.append(canon_url)
+
+        for cand in raw_candidates:
+            if cand and cand not in share_candidates:
+                share_candidates.append(cand)
+
         items.append(
             PostItem(
                 id=post_id,
@@ -673,6 +696,7 @@ def _apify_items_to_posts(
                 content=content,
                 url=canon_url,
                 published_at=published_at,
+                extra_meta={"share_candidates": share_candidates} if share_candidates else None,
             )
         )
     return items

@@ -280,7 +280,20 @@ def run_bot(
                     timeout=timeout,
                 )
 
-            active_publisher.publish_post(message, link=post.url, dry_run=False)
+            share_candidates = (
+                post.extra_meta.get("share_candidates")
+                if isinstance(post.extra_meta, dict)
+                else None
+            )
+            if share_candidates:
+                active_publisher.publish_post(
+                    message,
+                    link=post.url,
+                    dry_run=False,
+                    link_candidates=share_candidates,
+                )
+            else:
+                active_publisher.publish_post(message, link=post.url, dry_run=False)
             state.mark_seen(post, now)
             stats["published"] += 1
         except Exception as exc:

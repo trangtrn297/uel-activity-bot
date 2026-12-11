@@ -393,12 +393,11 @@
   },
   "source_cursors": {
     "uel_apify_clubs_faculties": 6,
-    "uel_apify_priority": 4
+    "uel_apify_priority": 0
   },
   "source_last_poll": {
     "uel_apify_clubs_faculties": "2026-12-11T15:02:15.389732+00:00",
     "uel_apify_fb": "2026-12-11T14:34:26.488611+00:00",
-    "uel_apify_priority": "2026-12-11T15:02:15.389732+00:00",
     "uel_website_html": "2026-12-11T14:34:26.488611+00:00"
   }
 }
