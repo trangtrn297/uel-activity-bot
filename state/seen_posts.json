@@ -1,4 +1,320 @@
 {
-  "seen_posts": {},
-  "source_last_poll": {}
+  "seen_posts": {
+    "02a282ca9030cf4a": {
+      "first_seen_at": "2026-12-11T14:34:26.488611+00:00",
+      "source_id": "uel_apify_fb",
+      "title": "UEL phối hợp với Sở Tài chính TP.HCM xây dựng phần mềm quản lý tài sản công dùng chung; cập nhật, thống kê, phân quyền q",
+      "url": "https://www.facebook.com/uel.edu.vn/posts/pfbid02RTDMymEhg2PTtKzyHZbwv6HznNq9i28ftB6GzHJKu56Kahp1KUesFhni3tLijMEkl"
+    },
+    "11e9f94ba104b021": {
+      "first_seen_at": "2026-12-11T14:34:26.488611+00:00",
+      "source_id": "uel_website_html",
+      "title": "Khoa Kinh tế đối ngoại",
+      "url": "https://www.uel.edu.vn/fier"
+    },
+    "129476220a99a8c6": {
+      "first_seen_at": "2026-12-11T14:34:26.488611+00:00",
+      "source_id": "uel_website_html",
+      "title": "Viện IBT ĐHQG-HCM",
+      "url": "https://ibt.uel.edu.vn/"
+    },
+    "12d5afc6a46d0548": {
+      "first_seen_at": "2026-12-11T14:34:26.488611+00:00",
+      "source_id": "uel_website_html",
+      "title": "Thông tin liên hệ",
+      "url": "https://www.uel.edu.vn/"
+    },
+    "13c66220e6c67be9": {
+      "first_seen_at": "2026-12-11T14:34:26.488611+00:00",
+      "source_id": "uel_website_html",
+      "title": "Mùa khuyến mãi 11/11 năm nay có gì đáng chú ý khi xăng, điện cùng giảm giá?",
+      "url": "https://www.uel.edu.vn/mua-khuyen-mai-1111-nam-nay-co-gi-dang-chu-y-khi-xang-dien-cung-giam-gia"
+    },
+    "2465651176f34655": {
+      "first_seen_at": "2026-12-11T14:34:26.488611+00:00",
+      "source_id": "uel_website_html",
+      "title": "Vừa làm vừa học, văn bằng 2",
+      "url": "https://www.uel.edu.vn/dao-tao/vua-lam-vua-hoc-van-bang-2"
+    },
+    "27b79fe9eaa2ab2d": {
+      "first_seen_at": "2026-12-11T14:34:26.488611+00:00",
+      "source_id": "uel_website_html",
+      "title": "UEL Digital Hub Hệ thống các phần mềm quản trị đại học số",
+      "url": "https://apps.uel.edu.vn/"
+    },
+    "286af173ae9068e5": {
+      "first_seen_at": "2026-12-11T14:34:26.488611+00:00",
+      "source_id": "uel_apify_fb",
+      "title": "UEL ON AIR | TS Đào Hưng - Khoa Quản trị kinh doanh, Trường Đại học Kinh tế - Luật chia sẻ trên VTV về cách sắp xếp, xác",
+      "url": "https://www.facebook.com/reel/3401400666698114"
+    },
+    "2c3e730d3dec82d4": {
+      "first_seen_at": "2026-12-11T14:34:26.488611+00:00",
+      "source_id": "uel_website_html",
+      "title": "Tin tức - Sự kiện",
+      "url": "https://www.uel.edu.vn/tin-tuc-su-kien"
+    },
+    "30cf9c285e0ac532": {
+      "first_seen_at": "2026-12-11T14:34:26.488611+00:00",
+      "source_id": "uel_website_html",
+      "title": "Khoa Tài chính - Ngân hàng",
+      "url": "https://www.uel.edu.vn/ffb"
+    },
+    "41013d1c98a96a78": {
+      "first_seen_at": "2026-12-11T14:34:26.488611+00:00",
+      "source_id": "uel_website_html",
+      "title": "Gắn kết cộng đồng",
+      "url": "https://www.uel.edu.vn/gan-ket-cong-dong"
+    },
+    "46456f5d8282643e": {
+      "first_seen_at": "2026-12-11T14:34:26.488611+00:00",
+      "source_id": "uel_website_html",
+      "title": "UEL tập huấn kiến thức pháp luật lao động cho sinh viên luật thuộc 6 trường đại học",
+      "url": "https://www.uel.edu.vn/uel-tap-huan"
+    },
+    "511bf1f4d7233848": {
+      "first_seen_at": "2026-12-11T14:34:26.488611+00:00",
+      "source_id": "uel_website_html",
+      "title": "Xe đạp điện không giới hạn tuổi: Chạy như xe máy, quản như xe đạp?",
+      "url": "https://www.uel.edu.vn/xe-dap-dien-khong-gioi-han-tuoi-chay-nhu-xe-may-quan-nhu-xe-dap"
+    },
+    "5797e2fc4b82f024": {
+      "first_seen_at": "2026-12-11T14:34:26.488611+00:00",
+      "source_id": "uel_website_html",
+      "title": "UEL Virtual Tour Tham quan trực tuyến không gian và cơ sở vật chất của UEL.",
+      "url": "https://link.uel.edu.vn/UEL360"
+    },
+    "590bc70a79c95b6a": {
+      "first_seen_at": "2026-12-11T14:34:26.488611+00:00",
+      "source_id": "uel_website_html",
+      "title": "Lắng nghe cơ sở qua ứng dụng số",
+      "url": "https://www.uel.edu.vn/lang-nghe-co-so-qua-ung-dung-so"
+    },
+    "5b773638da24d8d6": {
+      "first_seen_at": "2026-12-11T14:34:26.488611+00:00",
+      "source_id": "uel_website_html",
+      "title": "Liên kết quốc tế",
+      "url": "https://www.uel.edu.vn/dao-tao/lien-ket-quoc-te"
+    },
+    "619d21c852421687": {
+      "first_seen_at": "2026-12-11T14:34:26.488611+00:00",
+      "source_id": "uel_website_html",
+      "title": "Chương trình đào tạo nội bộ - Hội thảo khoa học kết hợp nghỉ mát RECHARGE & CONNECT đợt 2-2026",
+      "url": "https://www.uel.edu.vn/chuong-trinh-dao-tao-noi-bo-hoi-thao-khoa-hoc-ket-hop-nghi-mat-recharge-connect-dot-2-2026"
+    },
+    "63d644598e1e234a": {
+      "first_seen_at": "2026-12-11T14:34:26.488611+00:00",
+      "source_id": "uel_website_html",
+      "title": "Hội thao Công đoàn UEL năm 2026",
+      "url": "https://www.uel.edu.vn/hoi-thao-cong-doan-uel-nam-2026"
+    },
+    "63ff2bb78c0c1e42": {
+      "first_seen_at": "2026-12-11T14:34:26.488611+00:00",
+      "source_id": "uel_website_html",
+      "title": "Biên chế gắn với vị trí việc làm",
+      "url": "https://www.uel.edu.vn/bien-che-gan-voi-vi-tri-viec-lam"
+    },
+    "6b43c487616625e7": {
+      "first_seen_at": "2026-12-11T14:34:26.488611+00:00",
+      "source_id": "uel_website_html",
+      "title": "Nâng cao năng lực tư vấn pháp luật về làm thêm cho sinh viên luật",
+      "url": "https://www.uel.edu.vn/nang-cao-nang-luc-tu-van-phap-luat-ve-lam-them-cho-sinh-vien-luat"
+    },
+    "6f9cdbaffaa5379b": {
+      "first_seen_at": "2026-12-11T14:34:26.488611+00:00",
+      "source_id": "uel_website_html",
+      "title": "UEL 25 năm Kết nối - Khát vọng",
+      "url": "https://25years.uel.edu.vn/"
+    },
+    "71debc694797bab8": {
+      "first_seen_at": "2026-12-11T14:34:26.488611+00:00",
+      "source_id": "uel_apify_fb",
+      "title": "Fanpage UEL & Hội Sinh viên UEL (Apify) post",
+      "url": "https://www.facebook.com/hsvkinhteluat"
+    },
+    "7dfa87b1f1be5d9e": {
+      "first_seen_at": "2026-12-11T14:34:26.488611+00:00",
+      "source_id": "uel_website_html",
+      "title": "UEL RECHARGE & CONNECT đợt 2 năm 2026: UEL nuôi dưỡng văn hóa tổ chức và gắn kết đội ngũ",
+      "url": "https://www.uel.edu.vn/uel-recharge-connect-dot-2-nam-2026-uel-nuoi-duong-van-hoa-to-chuc-va-gan-ket-doi-ngu"
+    },
+    "8513803df353b377": {
+      "first_seen_at": "2026-12-11T14:34:26.488611+00:00",
+      "source_id": "uel_apify_fb",
+      "title": "THỜI ĐẠI AI: CƠ HỘI NÀO CHO NGƯỜI TRẺ NGÀNH TÀI CHÍNH?",
+      "url": "https://www.facebook.com/uel.edu.vn/posts/pfbid02Dqc5QUPheiRdxLvp4cEwWodoUMFuM6FfyziYZLXEwwNrKcJr8eTeMBdoRmjhAsvEl"
+    },
+    "8b4151952f05553a": {
+      "first_seen_at": "2026-12-11T14:34:26.488611+00:00",
+      "source_id": "uel_website_html",
+      "title": "Lịch sử hình thành và phát triển",
+      "url": "https://www.uel.edu.vn/lich-su-hinh-thanh-va-phat-trien"
+    },
+    "8b928591e2473f0e": {
+      "first_seen_at": "2026-12-11T14:34:26.488611+00:00",
+      "source_id": "uel_website_html",
+      "title": "HRM Cổng quản lý hồ sơ và thông tin viên chức – người lao động.",
+      "url": "https://hrm.uel.edu.vn/"
+    },
+    "8ffcc296632914a2": {
+      "first_seen_at": "2026-12-11T14:34:26.488611+00:00",
+      "source_id": "uel_website_html",
+      "title": "Nhận diện thương hiệu UEL",
+      "url": "https://www.uel.edu.vn/nhan-dien-thuong-hieu-uel"
+    },
+    "91607e68191f00f0": {
+      "first_seen_at": "2026-12-11T14:34:26.488611+00:00",
+      "source_id": "uel_website_html",
+      "title": "Viên chức, người lao động",
+      "url": "https://www.uel.edu.vn/vien-chuc-nguoi-lao-dong"
+    },
+    "91f3762d0d991847": {
+      "first_seen_at": "2026-12-11T14:34:26.488611+00:00",
+      "source_id": "uel_website_html",
+      "title": "Thư viện Hệ thống thư viện liên kết với nhiều dữ liệu học tập và nghiên cứu.",
+      "url": "http://lib.uel.edu.vn/"
+    },
+    "99f8040e76008480": {
+      "first_seen_at": "2026-12-11T14:34:26.488611+00:00",
+      "source_id": "uel_website_html",
+      "title": "Người học tiềm năng",
+      "url": "https://www.uel.edu.vn/nguoi-hoc-tiem-nang"
+    },
+    "9a3eb87c87d0d837": {
+      "first_seen_at": "2026-12-11T14:34:26.488611+00:00",
+      "source_id": "uel_website_html",
+      "title": "Đại học chính quy",
+      "url": "https://www.uel.edu.vn/dao-tao/dai-hoc-chinh-quy"
+    },
+    "9d6c953fe1594ec5": {
+      "first_seen_at": "2026-12-11T14:34:26.488611+00:00",
+      "source_id": "uel_website_html",
+      "title": "Tra cứu văn bằng Cổng xác minh văn bằng do UEL cấp",
+      "url": "https://portal.uel.edu.vn/TraCuuVanBang"
+    },
+    "9e92507d15dc9f3f": {
+      "first_seen_at": "2026-12-11T14:34:26.488611+00:00",
+      "source_id": "uel_website_html",
+      "title": "Khoa Kế toán - Kiểm toán",
+      "url": "https://www.uel.edu.vn/faa"
+    },
+    "a62f0d40bc2c2142": {
+      "first_seen_at": "2026-12-11T14:34:26.488611+00:00",
+      "source_id": "uel_website_html",
+      "title": "Đại học chính quy",
+      "url": "https://www.uel.edu.vn/dao-tao/dai-hoc-chinh-quy-tai-uel"
+    },
+    "a687f44371a28d00": {
+      "first_seen_at": "2026-12-11T14:34:26.488611+00:00",
+      "source_id": "uel_website_html",
+      "title": "Tuyển sinh Kênh thông tin chính thức về tuyển sinh của UEL.",
+      "url": "https://tuyensinh.uel.edu.vn/"
+    },
+    "afcd528cc9ab10dc": {
+      "first_seen_at": "2026-12-11T14:34:26.488611+00:00",
+      "source_id": "uel_website_html",
+      "title": "Khoa Quản trị Kinh doanh",
+      "url": "https://www.uel.edu.vn/fba"
+    },
+    "b2dfa14d443b02f8": {
+      "first_seen_at": "2026-12-11T14:34:26.488611+00:00",
+      "source_id": "uel_website_html",
+      "title": "TP.HCM tăng trưởng hai con số năm 2026: Tháo đúng từng điểm nghẽn để đạt mục tiêu",
+      "url": "https://www.uel.edu.vn/tphcm-tang-truong-hai-con-so-nam-2026-thao-dung-tung-diem-nghen-de-dat-muc-tieu"
+    },
+    "bbe19247bf102b7d": {
+      "first_seen_at": "2026-12-11T14:34:26.488611+00:00",
+      "source_id": "uel_website_html",
+      "title": "Khoa Toán kinh tế",
+      "url": "https://www.uel.edu.vn/fem"
+    },
+    "c599066ee6236f59": {
+      "first_seen_at": "2026-12-11T14:34:26.488611+00:00",
+      "source_id": "uel_website_html",
+      "title": "Tuyển dụng Thông tin các vị trí đang tuyển dụng tại UEL.",
+      "url": "https://tuyendung.uel.edu.vn/"
+    },
+    "caacecb24537973c": {
+      "first_seen_at": "2026-12-11T14:34:26.488611+00:00",
+      "source_id": "uel_website_html",
+      "title": "Bảo đảm chất lượng Thông tin về hoạt động bảo đảm chất lượng tại UEL.",
+      "url": "https://www.uel.edu.vn/bao-dam-chat-luong"
+    },
+    "d3435ba73d928c3f": {
+      "first_seen_at": "2026-12-11T14:34:26.488611+00:00",
+      "source_id": "uel_website_html",
+      "title": "Bỏ địa hạt công chứng: Thuận lợi đi cùng thách thức",
+      "url": "https://www.uel.edu.vn/bo-dia-hat-cong-chung-thuan-loi-di-cung-thach-thuc"
+    },
+    "d7ac367c2ff2d476": {
+      "first_seen_at": "2026-12-11T14:34:26.488611+00:00",
+      "source_id": "uel_website_html",
+      "title": "Chương trình họp mặt kỷ niệm 44 năm Ngày Nhà giáo Việt Nam (20/11/1982 - 20/11/2026)",
+      "url": "https://www.uel.edu.vn/chuong-trinh-hop-mat-ky-niem-44-nam-ngay-nha-giao-viet-nam-20111982-20112026"
+    },
+    "dfeace76469bf6c5": {
+      "first_seen_at": "2026-12-11T14:34:26.488611+00:00",
+      "source_id": "uel_website_html",
+      "title": "UEL tăng cường kết nối học thuật với các trường đại học tại Indonesia",
+      "url": "https://www.uel.edu.vn/uel-tang-cuong-ket-noi-hoc-thuat-voi-cac-truong-dai-hoc-tai-indonesia"
+    },
+    "e2b8c83ba27a09a5": {
+      "first_seen_at": "2026-12-11T14:34:26.488611+00:00",
+      "source_id": "uel_apify_fb",
+      "title": "UEL ON AIR | TỪ CHUYỂN ĐỘNG THỊ TRƯỜNG ĐẾN NHỮNG VẤN ĐỀ PHÁP LÝ, CHUYÊN GIA UEL NÓI GÌ?",
+      "url": "https://www.facebook.com/uel.edu.vn/posts/pfbid02peuCu35f3UtKf1t8dFajmmTpk2dyu6eHswWmFT6EZVZMwt8r3bEiyznKC2nZrsh3l"
+    },
+    "e5d1da5fbd5a2cf9": {
+      "first_seen_at": "2026-12-11T14:34:26.488611+00:00",
+      "source_id": "uel_website_html",
+      "title": "Chào mừng Ngày thành lập UEL: UEL 26 - “Shaping The Future”",
+      "url": "https://www.uel.edu.vn/chao-mung-ngay-thanh-lap-uel-uel-26-shaping-the-future"
+    },
+    "eccc98838a6e7df6": {
+      "first_seen_at": "2026-12-11T14:34:26.488611+00:00",
+      "source_id": "uel_website_html",
+      "title": "LMS Hệ thống quản lý học tập trực tuyến cho giảng viên và người học.",
+      "url": "https://lms.uel.edu.vn/"
+    },
+    "ed918688ecb1c5fd": {
+      "first_seen_at": "2026-12-11T14:34:26.488611+00:00",
+      "source_id": "uel_website_html",
+      "title": "Hội thảo “Xây dựng chương trình tuân thủ pháp luật về tập trung kinh tế cho doanh nghiệp”",
+      "url": "https://www.uel.edu.vn/hoi-thao-xay-dung-chuong-trinh-tuan-thu-phap-luat-ve-tap-trung-kinh-te-cho-doanh-nghiep"
+    },
+    "ede833dec2c44255": {
+      "first_seen_at": "2026-12-11T14:34:26.488611+00:00",
+      "source_id": "uel_website_html",
+      "title": "Khoa Luật kinh tế",
+      "url": "https://www.uel.edu.vn/fel"
+    },
+    "ef1370b7fa2a0692": {
+      "first_seen_at": "2026-12-11T14:34:26.488611+00:00",
+      "source_id": "uel_website_html",
+      "title": "Khoa Hệ thống thông tin",
+      "url": "https://www.uel.edu.vn/fis"
+    },
+    "f07f2f8ee3514cee": {
+      "first_seen_at": "2026-12-11T14:34:26.488611+00:00",
+      "source_id": "uel_website_html",
+      "title": "Sứ mạng - Tầm nhìn - Giá trị cốt lõi - Triết lý giáo dục",
+      "url": "https://www.uel.edu.vn/su-mang-tam-nhin-gia-tri-cot-loi-triet-ly-giao-duc"
+    },
+    "f38fd311ccf91e82": {
+      "first_seen_at": "2026-12-11T14:34:26.488611+00:00",
+      "source_id": "uel_website_html",
+      "title": "Loạt thương hiệu Việt đình đám đổi chủ ngoại: Mừng hay lo?",
+      "url": "https://www.uel.edu.vn/loat-thuong-hieu-viet-dinh-dam-doi-chu-ngoai-mung-hay-lo"
+    },
+    "fcef6abd80c31175": {
+      "first_seen_at": "2026-12-11T14:34:26.488611+00:00",
+      "source_id": "uel_apify_fb",
+      "title": "UEL STUDENT LIFE | SINH VIÊN CHƯƠNG TRÌNH DẠY VÀ HỌC BẰNG TIẾNG ANH KẾT NỐI - KHÁM PHÁ PHAN THIẾT",
+      "url": "https://www.facebook.com/uel.edu.vn/posts/pfbid0wrdXbTqmVG8ZUKGWKMRyhifiUkN88Q4ReQQbziuM2qcG2aRyqRLx46nvtD4uQuXMl"
+    }
+  },
+  "source_last_poll": {
+    "uel_apify_fb": "2026-12-11T14:34:26.488611+00:00",
+    "uel_website_html": "2026-12-11T14:34:26.488611+00:00"
+  }
 }
