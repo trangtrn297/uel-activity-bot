@@ -24,6 +24,12 @@
       "title": "Hội thi Tiếng Anh cho thanh niên Thành phố lần thứ II",
       "url": "https://appyouth.uel.edu.vn/hoatdong?event_id=93"
     },
+    "10b1101dcd970534": {
+      "first_seen_at": "2026-12-12T23:10:55.409467+00:00",
+      "source_id": "uel_apify_clubs_faculties",
+      "title": "[ LAW’S FIRE LẦN THỨ 13 - ÁNH DƯƠNG: COUNTDOWN 24H ]",
+      "url": "https://www.facebook.com/bchdoankhoaluat/posts/pfbid0J6y9ESghMZ2EDfoXSBx73SxtNUzbvFQPYmN7yShoCnMCQ8yRE9svLqVmgGGwP2xtl"
+    },
     "111c3baae5acbd36": {
       "first_seen_at": "2026-12-11T15:02:15.389732+00:00",
       "source_id": "uel_apify_clubs_faculties",
@@ -53,6 +59,12 @@
       "source_id": "uel_website_html",
       "title": "Mùa khuyến mãi 11/11 năm nay có gì đáng chú ý khi xăng, điện cùng giảm giá?",
       "url": "https://www.uel.edu.vn/mua-khuyen-mai-1111-nam-nay-co-gi-dang-chu-y-khi-xang-dien-cung-giam-gia"
+    },
+    "19d61792dc7674f4": {
+      "first_seen_at": "2026-12-12T23:10:55.409467+00:00",
+      "source_id": "uel_apify_clubs_faculties",
+      "title": "AROUND ENS'S WORLD | BỘ BA CỐT LÕI TRONG DỰ ÁN KINH DOANH VÌ CỘNG ĐỒNG",
+      "url": "https://www.facebook.com/ens.team/posts/pfbid02JW7vvBnkjx59Jj2fs8uke1SXGMHRWFbSDa6efgeTTaXpW1Npvprx9n32Psk5jP9fl"
     },
     "1e5f1cc37afb0373": {
       "first_seen_at": "2026-12-12T07:12:02.227186+00:00",
@@ -138,11 +150,23 @@
       "title": "| HTTT |",
       "url": "https://www.facebook.com/chuyensantcnh/posts/pfbid0HtjgvWWqYNSXK3Et4coCvVpYX3vqRXzbAJMedbrBSmMc5RpN9KMDruHV9Zfot2fal"
     },
+    "45b1dd4c3e697380": {
+      "first_seen_at": "2026-12-12T23:10:55.409467+00:00",
+      "source_id": "uel_apify_clubs_faculties",
+      "title": "[CLE - BLOG PHÁP LUẬT] THỰC TRẠNG PHÁP LUẬT VIỆT NAM VỀ NHẬN DIỆN, XỬ LÝ HÀNH VI THAO TÚNG THỊ TRƯỜNG CHỨNG KHOÁN VÀ MỘT",
+      "url": "https://www.facebook.com/giadinh.cle.uel/posts/pfbid02NqrEHLTGdeDNUgknrHeY1C8V5869T8qoHiAReBvmR3RW82c1SVieYYz9hC2k3Xdgl"
+    },
     "46456f5d8282643e": {
       "first_seen_at": "2026-12-11T14:34:26.488611+00:00",
       "source_id": "uel_website_html",
       "title": "UEL tập huấn kiến thức pháp luật lao động cho sinh viên luật thuộc 6 trường đại học",
       "url": "https://www.uel.edu.vn/uel-tap-huan"
+    },
+    "49be0d3340e154a2": {
+      "first_seen_at": "2026-12-12T23:10:55.409467+00:00",
+      "source_id": "uel_apify_clubs_faculties",
+      "title": "🏆 [MỖI NGÀY MỘT TIN TỐT, MỖI TUẦN MỘT CÂU CHUYỆN ĐẸP -  SINH VIÊN KHOA LUẬT KINH TẾ GHI DẤU ẤN TẠI CUỘC THI PHÁP LUẬT MÔ",
+      "url": "https://www.facebook.com/lchlkt/posts/pfbid0LALPCiyGDwjszXiTA64Ag9cEbrQcscXixkbwiR6epbJfzFJRpYVtVhACrejqafSjl"
     },
     "511bf1f4d7233848": {
       "first_seen_at": "2026-12-11T14:34:26.488611+00:00",
@@ -222,11 +246,23 @@
       "title": "UEL 25 năm Kết nối - Khát vọng",
       "url": "https://25years.uel.edu.vn/"
     },
+    "717608fcfc983457": {
+      "first_seen_at": "2026-12-12T23:10:55.409467+00:00",
+      "source_id": "uel_apify_clubs_faculties",
+      "title": "💛💛 MỪNG SINH NHẬT LIÊN CHI HỘI KHOA KINH TẾ ĐỐI NGOẠI LẦN THỨ 16 (12/12/2010 - 12/12/2026) 💛💛",
+      "url": "https://www.facebook.com/ierexpress.uel/posts/1188312700339851:1188312700339851"
+    },
     "71debc694797bab8": {
       "first_seen_at": "2026-12-11T14:34:26.488611+00:00",
       "source_id": "uel_apify_fb",
       "title": "Fanpage UEL & Hội Sinh viên UEL (Apify) post",
       "url": "https://www.facebook.com/hsvkinhteluat"
+    },
+    "73ef5c781ce4ed2a": {
+      "first_seen_at": "2026-12-12T23:10:55.409467+00:00",
+      "source_id": "uel_apify_priority",
+      "title": "🌟 LAN TỎA NIỀM TỰ HÀO UEL - CÙNG BÌNH CHỌN CHO THẦY NGUYỄN THẾ ĐỨC TÂM TẠI DANH HIỆU CÔNG DÂN TRẺ TIÊU BIỂU TP.HCM NĂM 2",
+      "url": "https://www.facebook.com/youth.uel/posts/pfbid02ugvsPSXDBbtnY4M5Bc1tY66NnrXm6L9zN8CnsqF9Hw1vZGYn3LaBaMis8qLgor5dl"
     },
     "7dfa87b1f1be5d9e": {
       "first_seen_at": "2026-12-11T14:34:26.488611+00:00",
@@ -294,6 +330,18 @@
       "title": "Thư viện Hệ thống thư viện liên kết với nhiều dữ liệu học tập và nghiên cứu.",
       "url": "http://lib.uel.edu.vn/"
     },
+    "9598f2c6a9195f1b": {
+      "first_seen_at": "2026-12-12T23:10:55.409467+00:00",
+      "source_id": "uel_apify_priority",
+      "title": "UEL'S COLOR ⛅💙📸",
+      "url": "https://www.facebook.com/uel.edu.vn/posts/pfbid0SHNr8qFgCH8a6ZxzhveJ4VNtVi7FFQZYviQjvhkW9g7zbK3gqdfQCNbieYTmFBARl"
+    },
+    "97d3281ffc9c135f": {
+      "first_seen_at": "2026-12-12T23:10:55.409467+00:00",
+      "source_id": "uel_apify_priority",
+      "title": "🔥 UEL ƠI, CÙNG TIẾP LỬA CHO HAI ĐỘI THI UEL TẠI ACECOOK CREATOR 2026! 💛🚀",
+      "url": "https://www.facebook.com/UELDASA/posts/pfbid02UdtXAwmoDtcYMcMg1157oy9wPatnq3mLMYqNEVU8yWhsy47BPw5q9GNNq6rjuBxnl"
+    },
     "99f8040e76008480": {
       "first_seen_at": "2026-12-11T14:34:26.488611+00:00",
       "source_id": "uel_website_html",
@@ -336,6 +384,12 @@
       "title": "Tuyển sinh Kênh thông tin chính thức về tuyển sinh của UEL.",
       "url": "https://tuyensinh.uel.edu.vn/"
     },
+    "ae89822b18bf971b": {
+      "first_seen_at": "2026-12-12T23:10:55.409467+00:00",
+      "source_id": "uel_apify_clubs_faculties",
+      "title": "🔥[FIRE IX - CẢM ƠN VÀ HẸN GẶP LẠI]🔥",
+      "url": "https://www.facebook.com/chuongtrinhfire.404/posts/pfbid0fDm3PN392BS9oqbWGVGRsrhJDQ7p1rmpGdtoP89gS9fs72gWt6mgP5rcfwoyMzf2l"
+    },
     "aec0f2a861689d07": {
       "first_seen_at": "2026-12-11T15:02:15.389732+00:00",
       "source_id": "uel_apify_clubs_faculties",
@@ -360,6 +414,12 @@
       "title": "🔥 UEL ƠI, CÙNG TIẾP LỬA CHO HAI ĐỘI THI UEL TẠI ACECOOK CREATOR 2026! 💛🚀",
       "url": "https://www.facebook.com/UELDASA/posts/pfbid02UL5zuSULDowKnzvqat51sgd3Dn3FMpTfXMnpjVwvDNEBiTBTDhNAhaGiy4G1PMaUl"
     },
+    "b9e63ef697a6dfa4": {
+      "first_seen_at": "2026-12-12T23:10:55.409467+00:00",
+      "source_id": "uel_appyouth_api",
+      "title": "Talkshow “Beyond Hesitation - làm chủ ngoại ngữ cùng Linearthinking”",
+      "url": "https://appyouth.uel.edu.vn/hoatdong?event_id=105"
+    },
     "bbe19247bf102b7d": {
       "first_seen_at": "2026-12-11T14:34:26.488611+00:00",
       "source_id": "uel_website_html",
@@ -371,6 +431,12 @@
       "source_id": "uel_apify_clubs_faculties",
       "title": "🌻 [CHƯƠNG TRÌNH VỀ NGUỒN “DẤU CHÂN HÒA BÌNH - HÀNH TRÌNH 80 NĂM” 2026 - 2027] 🌻",
       "url": "https://www.facebook.com/doankhoatoankinhteuel/posts/pfbid02EDLc23DxEVEaPYJP88fYHwtZwH1RupKENJVWTxfH1YcBo748PKCBCHasRPNS2DwFl"
+    },
+    "bf914cba77c2d03c": {
+      "first_seen_at": "2026-12-12T23:10:55.409467+00:00",
+      "source_id": "uel_apify_priority",
+      "title": "💙 KHỞI ĐỘNG TUẦN LỄ “SINH VIÊN THÀNH PHỐ RÈN KHÍ CHẤT - LUYỆN THỂ LỰC” NĂM HỌC 2026 - 2027 GẮN VỚI NGÀY HỘI SƠ CẤP CỨU C",
+      "url": "https://www.facebook.com/hoisinhvienVietNamHCM/posts/pfbid0rXg95MLSy8XtKobVrszT2qNxPgjP7kUbfEySb7g5mv9hjoEQejKLEYvFuTWXKDb3l"
     },
     "c4267769b9c7df13": {
       "first_seen_at": "2026-12-12T07:12:02.227186+00:00",
@@ -438,6 +504,12 @@
       "title": "Chào mừng Ngày thành lập UEL: UEL 26 - “Shaping The Future”",
       "url": "https://www.uel.edu.vn/chao-mung-ngay-thanh-lap-uel-uel-26-shaping-the-future"
     },
+    "ea2563159082f714": {
+      "first_seen_at": "2026-12-12T23:10:55.409467+00:00",
+      "source_id": "uel_apify_clubs_faculties",
+      "title": "[CHÀO MỪNG NGÀY NHÀ GIÁO VIỆT NAM 20/11]",
+      "url": "https://www.facebook.com/doihtsvnt/posts/pfbid0gfk2mDRpwMC39VowgmoV21nLRcC2frwv7QNDhbFSfTq6nb3BDSRvZA1Bc5FSuj4pl"
+    },
     "eccc98838a6e7df6": {
       "first_seen_at": "2026-12-11T14:34:26.488611+00:00",
       "source_id": "uel_website_html",
@@ -482,13 +554,13 @@
     }
   },
   "source_cursors": {
-    "uel_apify_clubs_faculties": 13,
-    "uel_apify_priority": 10
+    "uel_apify_clubs_faculties": 20,
+    "uel_apify_priority": 4
   },
   "source_last_poll": {
-    "uel_apify_clubs_faculties": "2026-12-12T07:12:02.227186+00:00",
+    "uel_apify_clubs_faculties": "2026-12-12T23:10:55.409467+00:00",
     "uel_apify_fb": "2026-12-11T14:34:26.488611+00:00",
-    "uel_apify_priority": "2026-12-12T07:12:02.227186+00:00",
-    "uel_website_html": "2026-12-12T07:12:02.227186+00:00"
+    "uel_apify_priority": "2026-12-12T23:10:55.409467+00:00",
+    "uel_website_html": "2026-12-12T23:10:55.409467+00:00"
   }
 }
