@@ -18,6 +18,12 @@
       "title": "THỜI ĐẠI AI: CƠ HỘI NÀO CHO NGƯỜI TRẺ NGÀNH TÀI CHÍNH?",
       "url": "https://www.facebook.com/uel.edu.vn/posts/pfbid02Dqc5QUPheiRdxLvp4cEwWodoUMFuM6FfyziYZLXEwwNrKcJr8eTeMBdoRmjhAsvEl"
     },
+    "0cb12150b8fbdc39": {
+      "first_seen_at": "2026-12-13T10:02:17.362036+00:00",
+      "source_id": "uel_apify_priority",
+      "title": "[XUKI - SHCD] THÔNG BÁO LỊCH SINH HOẠT CÔNG DÂN K23, K24 VÀ K25 NĂM HỌC 2026 - 2027",
+      "url": "https://www.facebook.com/Doisinhvienxungkich/posts/pfbid0krqvtMU9VQRj8nyj8bPWRj4hMrLmfXayoY83uUG5RPcsDAwZYjPkLk5QEYvyYgGsl"
+    },
     "100c4494113987b7": {
       "first_seen_at": "2026-12-11T15:02:15.389732+00:00",
       "source_id": "uel_appyouth_api",
@@ -114,6 +120,12 @@
       "title": "Khoa Tài chính - Ngân hàng",
       "url": "https://www.uel.edu.vn/ffb"
     },
+    "33383fac01b0e629": {
+      "first_seen_at": "2026-12-13T10:02:17.362036+00:00",
+      "source_id": "uel_apify_clubs_faculties",
+      "title": "💙 [FTC | RECAP ĐẠI HỘI THÀNH VIÊN CÂU LẠC BỘ CÔNG NGHỆ TÀI CHÍNH, NHIỆM KỲ 2026 – 2027]",
+      "url": "https://www.facebook.com/clbfintechuel/posts/pfbid02rg5qWyC2rudsuD9xFQSfKpphB6bhxvmjSPJYXG1ZEUMK9zd4sfa87gFea4P7RSyAl"
+    },
     "3cd3aabf5f195aaa": {
       "first_seen_at": "2026-12-11T15:02:15.389732+00:00",
       "source_id": "uel_appyouth_api",
@@ -150,6 +162,12 @@
       "title": "| HTTT |",
       "url": "https://www.facebook.com/chuyensantcnh/posts/pfbid0HtjgvWWqYNSXK3Et4coCvVpYX3vqRXzbAJMedbrBSmMc5RpN9KMDruHV9Zfot2fal"
     },
+    "4590c34793e29216": {
+      "first_seen_at": "2026-12-13T10:02:17.362036+00:00",
+      "source_id": "uel_apify_priority",
+      "title": "[NIC x UEL] TỔNG KẾT BẢNG XẾP HẠNG THÁNG 11 & FINDING YOUR PATHWAYS #6: FUTURE LEADER & CREATOR – THIẾT KẾ SẢN PHẨM VÀ D",
+      "url": "https://www.facebook.com/iec.uel/posts/pfbid02HSCUJWVeCDkzeybFYni5SaXHKyYtPNN8XkJGisXvfQcWRgEuchBQUzzpZJV2thzbl"
+    },
     "45b1dd4c3e697380": {
       "first_seen_at": "2026-12-12T23:10:55.409467+00:00",
       "source_id": "uel_apify_clubs_faculties",
@@ -173,6 +191,12 @@
       "source_id": "uel_website_html",
       "title": "Xe đạp điện không giới hạn tuổi: Chạy như xe máy, quản như xe đạp?",
       "url": "https://www.uel.edu.vn/xe-dap-dien-khong-gioi-han-tuoi-chay-nhu-xe-may-quan-nhu-xe-dap"
+    },
+    "56417cbe059398a3": {
+      "first_seen_at": "2026-12-13T10:02:17.362036+00:00",
+      "source_id": "uel_apify_clubs_faculties",
+      "title": "[🔥LỚP HỌC TIẾNG TRUNG KAIXIN CỦA WAN ĐÃ QUAY TRỞ LẠI! 🔥]",
+      "url": "https://www.facebook.com/reel/1721652072950421"
     },
     "5797e2fc4b82f024": {
       "first_seen_at": "2026-12-11T14:34:26.488611+00:00",
@@ -258,11 +282,29 @@
       "title": "Fanpage UEL & Hội Sinh viên UEL (Apify) post",
       "url": "https://www.facebook.com/hsvkinhteluat"
     },
+    "72dde960e02bf1b3": {
+      "first_seen_at": "2026-12-13T10:02:17.362036+00:00",
+      "source_id": "uel_apify_priority",
+      "title": "💙 [BÍ KÍP 5 TỐT - ELEMENTAL GATE: BEYOND THE SHIFT | TRI ÂN NHÀ TÀI TRỢ] 💙",
+      "url": "https://www.facebook.com/SV5T.UEL/posts/pfbid0GV3mTPFcoDh3kbfAoMmnDXnfpK6TD4ZQ3cGc6BRbQpWQVAEGNrhN8fGqSiLU8ayZl"
+    },
     "73ef5c781ce4ed2a": {
       "first_seen_at": "2026-12-12T23:10:55.409467+00:00",
       "source_id": "uel_apify_priority",
       "title": "🌟 LAN TỎA NIỀM TỰ HÀO UEL - CÙNG BÌNH CHỌN CHO THẦY NGUYỄN THẾ ĐỨC TÂM TẠI DANH HIỆU CÔNG DÂN TRẺ TIÊU BIỂU TP.HCM NĂM 2",
       "url": "https://www.facebook.com/youth.uel/posts/pfbid02ugvsPSXDBbtnY4M5Bc1tY66NnrXm6L9zN8CnsqF9Hw1vZGYn3LaBaMis8qLgor5dl"
+    },
+    "7644511deda8a364": {
+      "first_seen_at": "2026-12-13T10:02:17.362036+00:00",
+      "source_id": "uel_apify_priority",
+      "title": "🎓 [CHÀO MỪNG NGÀY NHÀ GIÁO VIỆT NAM 20/11 - TRI ÂN NHỮNG NGƯỜI ĐƯA ĐÒ THẦM LẶNG] 🎓",
+      "url": "https://www.facebook.com/ctxh.uel/posts/pfbid02A1FmknJxr6iY86NnM2SRpfPbPKwwiDBSTu2KgTXB9CRKgJWCYDhKGGY6ghGfucpml"
+    },
+    "768a86ab4e49649b": {
+      "first_seen_at": "2026-12-13T10:02:17.362036+00:00",
+      "source_id": "uel_apify_clubs_faculties",
+      "title": "[HUMAN OF VNB] 🏆 GIẢI NHẤT ĐƠN CA BẢNG TÀI NĂNG LIÊN HOAN ÂM NHẠC HỌC SINH, SINH VIÊN ĐẠI HỌC QUỐC GIA THÀNH PHỐ HỒ CHÍ ",
+      "url": "https://www.facebook.com/vannghebanguel/posts/pfbid027FvAorWgX1XezKhs9bh1godRh9mUkwsxgMVg3ZjyPiAX9r4N7XWCUkZj7HGZbCF8l"
     },
     "7dfa87b1f1be5d9e": {
       "first_seen_at": "2026-12-11T14:34:26.488611+00:00",
@@ -281,6 +323,12 @@
       "source_id": "uel_apify_fb",
       "title": "THỜI ĐẠI AI: CƠ HỘI NÀO CHO NGƯỜI TRẺ NGÀNH TÀI CHÍNH?",
       "url": "https://www.facebook.com/uel.edu.vn/posts/pfbid02Dqc5QUPheiRdxLvp4cEwWodoUMFuM6FfyziYZLXEwwNrKcJr8eTeMBdoRmjhAsvEl"
+    },
+    "86f99db6214e4d80": {
+      "first_seen_at": "2026-12-13T10:02:17.362036+00:00",
+      "source_id": "uel_apify_priority",
+      "title": "📢 THÔNG BÁO ĐÓNG CỬA THƯ VIỆN UEL",
+      "url": "https://www.facebook.com/uel.lib/posts/pfbid02kMTzsrBiAcTgmWHWmcX7USViqmjudrE95nbeG32gPtMt7LEthRNp6Bp2SgB31jUSl"
     },
     "8ae39b272762d775": {
       "first_seen_at": "2026-12-11T15:18:40.604974+00:00",
@@ -456,6 +504,12 @@
       "title": "Bảo đảm chất lượng Thông tin về hoạt động bảo đảm chất lượng tại UEL.",
       "url": "https://www.uel.edu.vn/bao-dam-chat-luong"
     },
+    "cbc5b9c77342ecd0": {
+      "first_seen_at": "2026-12-13T10:02:17.362036+00:00",
+      "source_id": "uel_apify_clubs_faculties",
+      "title": "🎮 SÁT HẠCH THỂ LỰC 2026 - THÔNG BÁO ĐÓNG FORM ĐĂNG KÝ ⌛",
+      "url": "https://www.facebook.com/theducthethaouel/posts/pfbid0V8cVkhonez19uaYpKuZpJT8ZugvearEXM3PoAY8V86kvXhFx8TKxGQRtGn8qBzwvl"
+    },
     "d3435ba73d928c3f": {
       "first_seen_at": "2026-12-11T14:34:26.488611+00:00",
       "source_id": "uel_website_html",
@@ -504,6 +558,12 @@
       "title": "Chào mừng Ngày thành lập UEL: UEL 26 - “Shaping The Future”",
       "url": "https://www.uel.edu.vn/chao-mung-ngay-thanh-lap-uel-uel-26-shaping-the-future"
     },
+    "e8e5dc2ce517c928": {
+      "first_seen_at": "2026-12-13T10:02:17.362036+00:00",
+      "source_id": "uel_apify_clubs_faculties",
+      "title": "[MỪNG NGÀY GIỖ TỔ HÙNG VƯƠNG - MÙNG 10 THÁNG 3 ÂM LỊCH]",
+      "url": "https://www.facebook.com/YcuUEL/posts/pfbid0h4Eu4CYW2E2YoifJCTXPcNJbA6CcudJsXKFRuc8JjRYFbbbhdLXyvWB2VbTPU3bxl"
+    },
     "ea2563159082f714": {
       "first_seen_at": "2026-12-12T23:10:55.409467+00:00",
       "source_id": "uel_apify_clubs_faculties",
@@ -546,6 +606,12 @@
       "title": "Loạt thương hiệu Việt đình đám đổi chủ ngoại: Mừng hay lo?",
       "url": "https://www.uel.edu.vn/loat-thuong-hieu-viet-dinh-dam-doi-chu-ngoai-mung-hay-lo"
     },
+    "f8ea6187477d22ba": {
+      "first_seen_at": "2026-12-13T10:02:17.362036+00:00",
+      "source_id": "uel_apify_clubs_faculties",
+      "title": "[M2B9] CHÍNH THỨC MỞ ĐƠN ĐĂNG KÝ THAM DỰ VÒNG CHUNG KẾT",
+      "url": "https://www.facebook.com/CLBUELMootClub/posts/pfbid05xfyXSQ8JUbAvgcENoxuMwDrcFXv2TaJSkckfJRei1tmkdGLpnJfE3FRCXpiNNzal"
+    },
     "fcef6abd80c31175": {
       "first_seen_at": "2026-12-11T14:34:26.488611+00:00",
       "source_id": "uel_apify_fb",
@@ -554,13 +620,13 @@
     }
   },
   "source_cursors": {
-    "uel_apify_clubs_faculties": 20,
-    "uel_apify_priority": 4
+    "uel_apify_clubs_faculties": 27,
+    "uel_apify_priority": 9
   },
   "source_last_poll": {
-    "uel_apify_clubs_faculties": "2026-12-12T23:10:55.409467+00:00",
+    "uel_apify_clubs_faculties": "2026-12-13T10:02:17.362036+00:00",
     "uel_apify_fb": "2026-12-11T14:34:26.488611+00:00",
-    "uel_apify_priority": "2026-12-12T23:10:55.409467+00:00",
-    "uel_website_html": "2026-12-12T23:10:55.409467+00:00"
+    "uel_apify_priority": "2026-12-13T10:02:17.362036+00:00",
+    "uel_website_html": "2026-12-13T10:02:17.362036+00:00"
   }
 }
