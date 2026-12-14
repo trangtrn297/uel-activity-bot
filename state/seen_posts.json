@@ -150,6 +150,12 @@
       "title": "Chung kết Cuộc thi UEL Beyond \"Chạm bản sắc - Mở hội nhập\"",
       "url": "https://appyouth.uel.edu.vn/hoatdong?event_id=104"
     },
+    "3d5c484e803b7a72": {
+      "first_seen_at": "2026-12-14T16:26:41.180719+00:00",
+      "source_id": "uel_appyouth_api",
+      "title": "Phiên toà giả định và tuyên truyền pháp luật về an ninh mạng, phòng, chống tội phạm sử dụng công nghệ cao",
+      "url": "https://appyouth.uel.edu.vn/hoatdong?event_id=107"
+    },
     "3fc6e1b8941ba3c4": {
       "first_seen_at": "2026-12-12T07:12:02.227186+00:00",
       "source_id": "uel_apify_clubs_faculties",
@@ -438,6 +444,12 @@
       "title": "Khoa Kế toán - Kiểm toán",
       "url": "https://www.uel.edu.vn/faa"
     },
+    "9eabae2b1a49e77a": {
+      "first_seen_at": "2026-12-14T16:26:41.180719+00:00",
+      "source_id": "uel_website_html",
+      "title": "Bốn chương trình đào tạo thạc sĩ của UEL đạt chuẩn AUN-QA",
+      "url": "https://www.uel.edu.vn/bon-chuong-trinh-dao-tao-thac-si-cua-uel-dat-chuan-aun-qa"
+    },
     "a5ff268d8b572a4b": {
       "first_seen_at": "2026-12-11T15:02:15.389732+00:00",
       "source_id": "uel_appyouth_api",
@@ -576,6 +588,12 @@
       "title": "💙💚 4 SHADES OF UEL - FOUR SHADES, ONE IDENTITY 🩷🧡",
       "url": "https://www.facebook.com/uelstyle/posts/pfbid02HmrYuHRmnBn1JGUYoBdajfMccTpex3uAvxMeRMYPa4D1c6nDhghvn78wRf94vgNBl"
     },
+    "d9f9a4b7a47babe1": {
+      "first_seen_at": "2026-12-14T16:26:41.180719+00:00",
+      "source_id": "uel_appyouth_api",
+      "title": "MINH CHỨNG THAM GIA 🌸[MINIGAME] | KHÁM PHÁ SẮC MÀU NHẬT BẢN]🌸",
+      "url": "https://appyouth.uel.edu.vn/hoatdong?event_id=106"
+    },
     "dfeace76469bf6c5": {
       "first_seen_at": "2026-12-11T14:34:26.488611+00:00",
       "source_id": "uel_website_html",
@@ -687,6 +705,6 @@
     "uel_apify_clubs_faculties": "2026-12-14T01:50:16.269569+00:00",
     "uel_apify_fb": "2026-12-11T14:34:26.488611+00:00",
     "uel_apify_priority": "2026-12-14T01:50:16.269569+00:00",
-    "uel_website_html": "2026-12-14T01:50:16.269569+00:00"
+    "uel_website_html": "2026-12-14T16:26:41.180719+00:00"
   }
 }
