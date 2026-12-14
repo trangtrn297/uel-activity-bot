@@ -66,6 +66,18 @@
       "title": "Mùa khuyến mãi 11/11 năm nay có gì đáng chú ý khi xăng, điện cùng giảm giá?",
       "url": "https://www.uel.edu.vn/mua-khuyen-mai-1111-nam-nay-co-gi-dang-chu-y-khi-xang-dien-cung-giam-gia"
     },
+    "156ea342183ec0e4": {
+      "first_seen_at": "2026-12-14T01:50:16.269569+00:00",
+      "source_id": "uel_apify_priority",
+      "title": "[English Below]",
+      "url": "https://www.facebook.com/HTPT.UEL/posts/pfbid034aWb3UGKrR54vShWVTmMwAcRpsJTr72UR1ZqgcVrdCQb8HUG6tfyZKKfEYijBMv7l"
+    },
+    "17b9cc536afeb2fb": {
+      "first_seen_at": "2026-12-14T01:50:16.269569+00:00",
+      "source_id": "uel_apify_clubs_faculties",
+      "title": "[SKILL CLUB_𝐌𝐓 𝐊𝐈𝐂𝐊𝐒𝐓𝐀𝐑𝐓 𝐏𝐑𝐎𝐆𝐑𝐀𝐌 𝐒𝐄𝐀𝐒𝐎𝐍 𝟓: ĐIỂM LẠI NHỮNG DẤU ẤN TRONG CHUNG KẾT CUỘC THI]",
+      "url": "https://www.facebook.com/mtkickstartprogram.skillclubuel/posts/pfbid04viZEeL4JgPR32kaGyP4L6VeZv55VkoboPqY9ZGLLVD5GRZbYAG5DySUuccEL8V8l"
+    },
     "19d61792dc7674f4": {
       "first_seen_at": "2026-12-12T23:10:55.409467+00:00",
       "source_id": "uel_apify_clubs_faculties",
@@ -330,6 +342,12 @@
       "title": "📢 THÔNG BÁO ĐÓNG CỬA THƯ VIỆN UEL",
       "url": "https://www.facebook.com/uel.lib/posts/pfbid02kMTzsrBiAcTgmWHWmcX7USViqmjudrE95nbeG32gPtMt7LEthRNp6Bp2SgB31jUSl"
     },
+    "8900deb1e63ff738": {
+      "first_seen_at": "2026-12-14T01:50:16.269569+00:00",
+      "source_id": "uel_apify_clubs_faculties",
+      "title": "🎨 CUỘC THI THIẾT KẾ POSTER SẮC NHẬT -「彩」 | MỖI SẮC MÀU, MỘT CÂU CHUYỆN NHẬT BẢN🎨",
+      "url": "https://www.facebook.com/Akina.UEL/posts/pfbid04Yf2UUEUwGZVnAv23gWZWpMA1H5T7G9U8ktFRqaPiGi5AT7Dh8B262pT93hZMfCCl"
+    },
     "8ae39b272762d775": {
       "first_seen_at": "2026-12-11T15:18:40.604974+00:00",
       "source_id": "uel_apify_priority",
@@ -347,6 +365,12 @@
       "source_id": "uel_website_html",
       "title": "HRM Cổng quản lý hồ sơ và thông tin viên chức – người lao động.",
       "url": "https://hrm.uel.edu.vn/"
+    },
+    "8c17ebfaa6c209ec": {
+      "first_seen_at": "2026-12-14T01:50:16.269569+00:00",
+      "source_id": "uel_apify_clubs_faculties",
+      "title": "[SKILL CLUB_𝐌𝐓 𝐊𝐈𝐂𝐊𝐒𝐓𝐀𝐑𝐓 𝐏𝐑𝐎𝐆𝐑𝐀𝐌 𝐒𝐄𝐀𝐒𝐎𝐍 𝟓: ĐIỂM LẠI NHỮNG DẤU ẤN TRONG CHUNG KẾT CUỘC THI]",
+      "url": "https://www.facebook.com/skillclub.uel/posts/pfbid02io9ejUfCF8XWsBAMgmPoUp7yk1LCQfCwtNvGYKktt7pQbxu9CAfXks5bWetoXxzBl"
     },
     "8e05ff6f8fc6797b": {
       "first_seen_at": "2026-12-12T07:12:02.227186+00:00",
@@ -456,6 +480,12 @@
       "title": "TP.HCM tăng trưởng hai con số năm 2026: Tháo đúng từng điểm nghẽn để đạt mục tiêu",
       "url": "https://www.uel.edu.vn/tphcm-tang-truong-hai-con-so-nam-2026-thao-dung-tung-diem-nghen-de-dat-muc-tieu"
     },
+    "b70b821f83ebc9da": {
+      "first_seen_at": "2026-12-14T01:50:16.269569+00:00",
+      "source_id": "uel_apify_priority",
+      "title": "Thành phố Hồ Chí Minh đề xuất ba nhóm hợp tác xây dựng Thành phố học tập ASEAN!",
+      "url": "https://www.facebook.com/youth.uel/posts/pfbid02vrCn4kiajcj43D5HPVxYnBaut1nX522zQadHLA9dtEx1oADSHY1Tr4KvaWMwKiL3l"
+    },
     "b82f9b06dda04ab7": {
       "first_seen_at": "2026-12-11T15:02:15.389732+00:00",
       "source_id": "uel_apify_priority",
@@ -516,6 +546,18 @@
       "title": "Bỏ địa hạt công chứng: Thuận lợi đi cùng thách thức",
       "url": "https://www.uel.edu.vn/bo-dia-hat-cong-chung-thuan-loi-di-cung-thach-thuc"
     },
+    "d474e15ded08d654": {
+      "first_seen_at": "2026-12-14T01:50:16.269569+00:00",
+      "source_id": "uel_apify_clubs_faculties",
+      "title": "[RECAP] UEL’S DAY 2026 - SHAPING THE FUTURE",
+      "url": "https://www.facebook.com/ecomedia.uel/posts/pfbid034CZR6jZdFaSGpPWxFesakzRhA9nhz6UiE3BMS4B5QemKSS5eEow8T5XhAfnUvV5Ql"
+    },
+    "d5decaeb78c8f71b": {
+      "first_seen_at": "2026-12-14T01:50:16.269569+00:00",
+      "source_id": "uel_apify_clubs_faculties",
+      "title": "🚀[BIZXMATH CHALLENGE 2026: COUNTDOWN: 12 HOURS]🚀",
+      "url": "https://www.facebook.com/CaulacboToankinhteEMC/posts/pfbid0Lw17e5wHcAmnFSUxBFUbWBtNooB2rJxzM3PaVtHLhHSnwnY7aywDyxVHJHTBMEmDl"
+    },
     "d724ce866c0ad2d5": {
       "first_seen_at": "2026-12-12T07:12:02.227186+00:00",
       "source_id": "uel_apify_clubs_faculties",
@@ -570,6 +612,12 @@
       "title": "[CHÀO MỪNG NGÀY NHÀ GIÁO VIỆT NAM 20/11]",
       "url": "https://www.facebook.com/doihtsvnt/posts/pfbid0gfk2mDRpwMC39VowgmoV21nLRcC2frwv7QNDhbFSfTq6nb3BDSRvZA1Bc5FSuj4pl"
     },
+    "ea2f113b8a277105": {
+      "first_seen_at": "2026-12-14T01:50:16.269569+00:00",
+      "source_id": "uel_apify_clubs_faculties",
+      "title": "🍒[K26 VÀ UEL: MÙA QUẢ CHÍN - MÙA KỶ NIỆM]🍒",
+      "url": "https://www.facebook.com/clbgpa.uel/posts/pfbid02KxRwst5sHBnv3XUbg2G3XLt74jjJLCBP3qzjc6dTohwmRwA6oc6BbSS1XjSkAyBnl"
+    },
     "eccc98838a6e7df6": {
       "first_seen_at": "2026-12-11T14:34:26.488611+00:00",
       "source_id": "uel_website_html",
@@ -606,11 +654,23 @@
       "title": "Loạt thương hiệu Việt đình đám đổi chủ ngoại: Mừng hay lo?",
       "url": "https://www.uel.edu.vn/loat-thuong-hieu-viet-dinh-dam-doi-chu-ngoai-mung-hay-lo"
     },
+    "f66438801e590e0e": {
+      "first_seen_at": "2026-12-14T01:50:16.269569+00:00",
+      "source_id": "uel_apify_priority",
+      "title": "💙 KHỞI ĐỘNG TUẦN LỄ “SINH VIÊN THÀNH PHỐ RÈN KHÍ CHẤT - LUYỆN THỂ LỰC” NĂM HỌC 2026 - 2027 GẮN VỚI NGÀY HỘI SƠ CẤP CỨU C",
+      "url": "https://www.facebook.com/hoisinhvienVietNamHCM/posts/pfbid02uuAKhNh4zoDNv5VmrjQ1PtsUucrHUbzEhcvhwu4frBh7ZrtMuQfhMNuFVrVSSeWYl"
+    },
     "f8ea6187477d22ba": {
       "first_seen_at": "2026-12-13T10:02:17.362036+00:00",
       "source_id": "uel_apify_clubs_faculties",
       "title": "[M2B9] CHÍNH THỨC MỞ ĐƠN ĐĂNG KÝ THAM DỰ VÒNG CHUNG KẾT",
       "url": "https://www.facebook.com/CLBUELMootClub/posts/pfbid05xfyXSQ8JUbAvgcENoxuMwDrcFXv2TaJSkckfJRei1tmkdGLpnJfE3FRCXpiNNzal"
+    },
+    "fc7b15ae4b557ad0": {
+      "first_seen_at": "2026-12-14T01:50:16.269569+00:00",
+      "source_id": "uel_apify_priority",
+      "title": "UEL'S COLOR ⛅💙📸",
+      "url": "https://www.facebook.com/uel.edu.vn/posts/pfbid02W8pZKWBW3hzwZLjo3vtoyeqRePwPDCYcaxCuQWPNWF9dLwHiWPKSRnkGgCKtrpQhl"
     },
     "fcef6abd80c31175": {
       "first_seen_at": "2026-12-11T14:34:26.488611+00:00",
@@ -620,13 +680,13 @@
     }
   },
   "source_cursors": {
-    "uel_apify_clubs_faculties": 27,
-    "uel_apify_priority": 9
+    "uel_apify_clubs_faculties": 34,
+    "uel_apify_priority": 3
   },
   "source_last_poll": {
-    "uel_apify_clubs_faculties": "2026-12-13T10:02:17.362036+00:00",
+    "uel_apify_clubs_faculties": "2026-12-14T01:50:16.269569+00:00",
     "uel_apify_fb": "2026-12-11T14:34:26.488611+00:00",
-    "uel_apify_priority": "2026-12-13T10:02:17.362036+00:00",
-    "uel_website_html": "2026-12-13T10:02:17.362036+00:00"
+    "uel_apify_priority": "2026-12-14T01:50:16.269569+00:00",
+    "uel_website_html": "2026-12-14T01:50:16.269569+00:00"
   }
 }
