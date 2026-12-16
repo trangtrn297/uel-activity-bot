@@ -570,6 +570,12 @@
       "title": "Tuyển sinh Kênh thông tin chính thức về tuyển sinh của UEL.",
       "url": "https://tuyensinh.uel.edu.vn/"
     },
+    "a708a3a763da2b9d": {
+      "first_seen_at": "2026-12-16T17:27:55.924664+00:00",
+      "source_id": "uel_appyouth_api",
+      "title": "Minh chứng Minigame \"THE MISSING PIECE\"",
+      "url": "https://appyouth.uel.edu.vn/hoatdong?event_id=111"
+    },
     "ae89822b18bf971b": {
       "first_seen_at": "2026-12-12T23:10:55.409467+00:00",
       "source_id": "uel_apify_clubs_faculties",
@@ -849,6 +855,6 @@
     "uel_apify_clubs_faculties": "2026-12-16T06:20:39.675519+00:00",
     "uel_apify_fb": "2026-12-11T14:34:26.488611+00:00",
     "uel_apify_priority": "2026-12-16T06:20:39.675519+00:00",
-    "uel_website_html": "2026-12-16T06:20:39.675519+00:00"
+    "uel_website_html": "2026-12-16T17:27:55.924664+00:00"
   }
 }
