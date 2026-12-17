@@ -366,6 +366,12 @@
       "title": "🇻🇳 KỶ NIỆM NGÀY VĂN HÓA VIỆT NAM 24/11/2026| “VĂN HÓA SOI ĐƯỜNG CHO QUỐC DÂN ĐI” - CHỦ TỊCH HỒ CHÍ MINH 🪷",
       "url": "https://www.facebook.com/DoanKhoaQTKDUEL/posts/pfbid037MNmcJ53pmXdHC96n4E3eQhgk7rEQomD6DuRjvUa9nENNvYTwNtM7ZQymRE4xrUBl"
     },
+    "66855323250d5c4a": {
+      "first_seen_at": "2026-12-17T16:47:44.290072+00:00",
+      "source_id": "uel_appyouth_api",
+      "title": "Tuần lễ phim \"Trang sử đỏ\" - Cánh Đồng Hoang",
+      "url": "https://appyouth.uel.edu.vn/hoatdong?event_id=118"
+    },
     "6a4177153607c883": {
       "first_seen_at": "2026-12-15T12:56:23.579256+00:00",
       "source_id": "uel_apify_clubs_faculties",
@@ -485,6 +491,12 @@
       "source_id": "uel_apify_priority",
       "title": "📢 THÔNG BÁO ĐÓNG CỬA THƯ VIỆN UEL",
       "url": "https://www.facebook.com/uel.lib/posts/pfbid02kMTzsrBiAcTgmWHWmcX7USViqmjudrE95nbeG32gPtMt7LEthRNp6Bp2SgB31jUSl"
+    },
+    "87506c9526a5d8f4": {
+      "first_seen_at": "2026-12-17T16:47:44.290072+00:00",
+      "source_id": "uel_appyouth_api",
+      "title": "Tuần lễ phim \"Trang sử đỏ\" - Đào Phở và Piano",
+      "url": "https://appyouth.uel.edu.vn/hoatdong?event_id=117"
     },
     "8900deb1e63ff738": {
       "first_seen_at": "2026-12-14T01:50:16.269569+00:00",
@@ -984,6 +996,12 @@
       "title": "[M2B9] CHÍNH THỨC MỞ ĐƠN ĐĂNG KÝ THAM DỰ VÒNG CHUNG KẾT",
       "url": "https://www.facebook.com/CLBUELMootClub/posts/pfbid05xfyXSQ8JUbAvgcENoxuMwDrcFXv2TaJSkckfJRei1tmkdGLpnJfE3FRCXpiNNzal"
     },
+    "fb04b10e99e3929d": {
+      "first_seen_at": "2026-12-17T16:47:44.290072+00:00",
+      "source_id": "uel_appyouth_api",
+      "title": "Tuần lễ phim \"Trang sử đỏ\" - Mưa Đỏ",
+      "url": "https://appyouth.uel.edu.vn/hoatdong?event_id=119"
+    },
     "fc7b15ae4b557ad0": {
       "first_seen_at": "2026-12-14T01:50:16.269569+00:00",
       "source_id": "uel_apify_priority",
@@ -1005,6 +1023,6 @@
     "uel_apify_clubs_faculties": "2026-12-17T10:26:08.066052+00:00",
     "uel_apify_fb": "2026-12-11T14:34:26.488611+00:00",
     "uel_apify_priority": "2026-12-17T10:26:08.066052+00:00",
-    "uel_website_html": "2026-12-17T10:26:08.066052+00:00"
+    "uel_website_html": "2026-12-17T16:47:44.290072+00:00"
   }
 }
