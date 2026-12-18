@@ -696,6 +696,12 @@
       "title": "Minh chứng Minigame \"THE MISSING PIECE\"",
       "url": "https://appyouth.uel.edu.vn/hoatdong?event_id=111"
     },
+    "abb6d8587d467937": {
+      "first_seen_at": "2026-12-18T05:17:20.461056+00:00",
+      "source_id": "uel_appyouth_api",
+      "title": "Talkshow \"5IVE: Speak Your Way\"",
+      "url": "https://appyouth.uel.edu.vn/hoatdong?event_id=116"
+    },
     "ad8784077e722e62": {
       "first_seen_at": "2026-12-18T00:09:53.160099+00:00",
       "source_id": "uel_apify_clubs_faculties",
@@ -1077,6 +1083,6 @@
     "uel_apify_clubs_faculties": "2026-12-18T00:09:53.160099+00:00",
     "uel_apify_fb": "2026-12-11T14:34:26.488611+00:00",
     "uel_apify_priority": "2026-12-18T00:09:53.160099+00:00",
-    "uel_website_html": "2026-12-18T00:09:53.160099+00:00"
+    "uel_website_html": "2026-12-18T05:17:20.461056+00:00"
   }
 }
