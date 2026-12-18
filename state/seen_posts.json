@@ -702,6 +702,12 @@
       "title": "Bốn chương trình đào tạo thạc sĩ của UEL đạt chuẩn AUN-QA",
       "url": "https://www.uel.edu.vn/bon-chuong-trinh-dao-tao-thac-si-cua-uel-dat-chuan-aun-qa"
     },
+    "a38076b41fb645f6": {
+      "first_seen_at": "2026-12-18T16:52:57.963169+00:00",
+      "source_id": "uel_appyouth_api",
+      "title": "Chung kết Liên hoan tiểu phẩm tuyên truyền học sinh, sinh viên năm 2026",
+      "url": "https://appyouth.uel.edu.vn/hoatdong?event_id=122"
+    },
     "a3be5a23f4c31437": {
       "first_seen_at": "2026-12-18T11:27:41.182038+00:00",
       "source_id": "uel_apify_priority",
@@ -1155,6 +1161,6 @@
     "uel_apify_clubs_faculties": "2026-12-18T11:27:41.182038+00:00",
     "uel_apify_fb": "2026-12-11T14:34:26.488611+00:00",
     "uel_apify_priority": "2026-12-18T11:27:41.182038+00:00",
-    "uel_website_html": "2026-12-18T11:27:41.182038+00:00"
+    "uel_website_html": "2026-12-18T16:52:57.963169+00:00"
   }
 }
