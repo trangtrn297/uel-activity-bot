@@ -540,6 +540,12 @@
       "title": "🌟 LAN TỎA NIỀM TỰ HÀO UEL - CÙNG BÌNH CHỌN CHO THẦY NGUYỄN THẾ ĐỨC TÂM TẠI DANH HIỆU CÔNG DÂN TRẺ TIÊU BIỂU TP.HCM NĂM 2",
       "url": "https://www.facebook.com/youth.uel/posts/pfbid02ugvsPSXDBbtnY4M5Bc1tY66NnrXm6L9zN8CnsqF9Hw1vZGYn3LaBaMis8qLgor5dl"
     },
+    "757f0dadf15d2e2c": {
+      "first_seen_at": "2026-12-20T06:14:04.431923+00:00",
+      "source_id": "uel_appyouth_api",
+      "title": "MINH CHỨNG THAM GIA HOẠT ĐỘNG 1: SẮC ĐỎ QUANG VINH, ĐẬM TÌNH NON NƯỚC",
+      "url": "https://appyouth.uel.edu.vn/hoatdong?event_id=130"
+    },
     "75a3fae83cf25809": {
       "first_seen_at": "2026-12-16T06:20:39.675519+00:00",
       "source_id": "uel_apify_clubs_faculties",
@@ -1353,6 +1359,6 @@
     "uel_apify_clubs_faculties": "2026-12-20T01:08:01.428702+00:00",
     "uel_apify_fb": "2026-12-11T14:34:26.488611+00:00",
     "uel_apify_priority": "2026-12-20T01:08:01.428702+00:00",
-    "uel_website_html": "2026-12-20T01:08:01.428702+00:00"
+    "uel_website_html": "2026-12-20T06:14:04.431923+00:00"
   }
 }
