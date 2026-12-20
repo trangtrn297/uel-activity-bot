@@ -60,6 +60,12 @@
       "title": "🚀 THƯ VIỆN UEL CHÍNH THỨC ĐƯA VÀO SỬ DỤNG HỆ THỐNG TỦ GIỮ ĐỒ THÔNG MINH SANTAPOCKET🚀",
       "url": "https://www.facebook.com/uel.lib/posts/pfbid02dhC75BtMieyV6Gf7PsrPoEWmxnPR3F9xBQ65J7W8UzNA8Z2rMVEtumdFkhBSDqYJl"
     },
+    "0fee5e1fb9f5ebdc": {
+      "first_seen_at": "2026-12-20T17:28:59.900644+00:00",
+      "source_id": "uel_appyouth_api",
+      "title": "Talkshow \"5IVE: Speak Your Way\"",
+      "url": "https://appyouth.uel.edu.vn/hoatdong?event_id=123"
+    },
     "100c4494113987b7": {
       "first_seen_at": "2026-12-11T15:02:15.389732+00:00",
       "source_id": "uel_appyouth_api",
@@ -1182,6 +1188,12 @@
       "title": "CHUỖI CHƯƠNG TRÌNH VĂN MINH HỌC ĐƯỜNG - AN NINH SINH VIÊN 2026 | XUKI BLOOMING",
       "url": "https://www.facebook.com/Doisinhvienxungkich/posts/pfbid0P9yzDKPvjKmePNc3cxCj25H9cyVHx8jgSk5jADdfYSDUSjZdgw7VrX13UTopTXW9l"
     },
+    "d8997f8bbc8e15e7": {
+      "first_seen_at": "2026-12-20T17:28:59.900644+00:00",
+      "source_id": "uel_appyouth_api",
+      "title": "Minh chứng Minigame \"5IVE CHECK\" MẬT MÃ 5 TỐT",
+      "url": "https://appyouth.uel.edu.vn/hoatdong?event_id=124"
+    },
     "d965918135292111": {
       "first_seen_at": "2026-12-11T15:02:15.389732+00:00",
       "source_id": "uel_apify_clubs_faculties",
@@ -1425,6 +1437,6 @@
     "uel_apify_clubs_faculties": "2026-12-20T12:31:26.508859+00:00",
     "uel_apify_fb": "2026-12-11T14:34:26.488611+00:00",
     "uel_apify_priority": "2026-12-20T12:31:26.508859+00:00",
-    "uel_website_html": "2026-12-20T12:31:26.508859+00:00"
+    "uel_website_html": "2026-12-20T17:28:59.900644+00:00"
   }
 }
