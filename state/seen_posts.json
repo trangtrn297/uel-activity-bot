@@ -6,6 +6,12 @@
       "title": "[UEL x ACECOOK] TALKSHOW “KỸ NĂNG TRÌNH BÀY THUYẾT PHỤC – ĐỊNH HƯỚNG NGHỀ NGHIỆP\"",
       "url": "https://www.facebook.com/HTPT.UEL/posts/pfbid02j56VVY8VTuiFxEbe25AzXJggxyqhqn4TPJ8joTgzSpCMECaLBydLRoNQwxLw2DF5l"
     },
+    "021b097b272ade2d": {
+      "first_seen_at": "2026-12-24T07:22:09.320759+00:00",
+      "source_id": "uel_website_html",
+      "title": "UEL khen thưởng 268 sinh viên có thành tích nổi bật năm 2026",
+      "url": "https://www.uel.edu.vn/uel-khen-thuong-268-sinh-vien-co-thanh-tich-noi-bat-nam-2026"
+    },
     "02a282ca9030cf4a": {
       "first_seen_at": "2026-12-11T14:34:26.488611+00:00",
       "source_id": "uel_apify_fb",
@@ -491,6 +497,12 @@
       "source_id": "uel_apify_priority",
       "title": "RECAP 2026 | NHÌN LẠI SỰ KIỆN NỔI BẬT NĂM QUA",
       "url": "https://www.facebook.com/HTPT.UEL/posts/pfbid02Uj2UWpeDFfDgVu1hFQix3ZaEXGvnLwGLrpprsfbD8j5ZvKDz94ona9FR8BTie6LXl"
+    },
+    "481beae42d7dc261": {
+      "first_seen_at": "2026-12-24T07:22:09.320759+00:00",
+      "source_id": "uel_appyouth_api",
+      "title": "FIS TOURNAMENT 2026 | MINH CHỨNG MINIGAME - DẤU ẤN NHÀ VÔ ĐỊCH",
+      "url": "https://appyouth.uel.edu.vn/hoatdong?event_id=144"
     },
     "490cad85d06b32f2": {
       "first_seen_at": "2026-12-15T12:56:23.579256+00:00",
@@ -1122,6 +1134,12 @@
       "title": "Thư viện Hệ thống thư viện liên kết với nhiều dữ liệu học tập và nghiên cứu.",
       "url": "http://lib.uel.edu.vn/"
     },
+    "938384e9438f9dfb": {
+      "first_seen_at": "2026-12-24T07:22:09.320759+00:00",
+      "source_id": "uel_apify_priority",
+      "title": "🚀 THƯ VIỆN UEL CHÍNH THỨC ĐƯA VÀO SỬ DỤNG HỆ THỐNG TỦ GIỮ ĐỒ THÔNG MINH SANTAPOCKET🚀",
+      "url": "https://www.facebook.com/uel.lib/posts/pfbid0a73RqF1zEWNUexQLgPSqhpi4tHosnou9ochHchcNXgVuRx4hUaNrY5hCjaMRpHZvl"
+    },
     "93d5b6a696768c3a": {
       "first_seen_at": "2026-12-15T12:56:23.579256+00:00",
       "source_id": "uel_apify_clubs_faculties",
@@ -1433,6 +1451,12 @@
       "source_id": "uel_apify_priority",
       "title": "💌 [THƯ MỜI THAM DỰ ĐẠI HỘI THÀNH VIÊN ĐỘI CÔNG TÁC XÃ HỘI TRƯỜNG ĐẠI HỌC KINH TẾ - LUẬT LẦN THỨ XXV, NHIỆM KỲ 2026 - 202",
       "url": "https://www.facebook.com/ctxh.uel/posts/pfbid02FAGznoXoH43HsaGFMViTtJYUQB2e9oXJwYkw62kNa3q4pt24EhTJYFfCA6nrPzjJl"
+    },
+    "bdea2fafa6036f17": {
+      "first_seen_at": "2026-12-24T07:22:09.320759+00:00",
+      "source_id": "uel_apify_priority",
+      "title": "CHUỖI CHƯƠNG TRÌNH VĂN MINH HỌC ĐƯỜNG - AN NINH SINH VIÊN 2026 | XUKI BLOOMING",
+      "url": "https://www.facebook.com/Doisinhvienxungkich/posts/pfbid08rKKf4WgwgYQAy5jbAGjVkS5ZGCv5vrhbEp9kSUMER3vk8Hx3vJEFgqCnkUMmuQgl"
     },
     "be3ac1ebd76af70f": {
       "first_seen_at": "2026-12-23T15:31:32.160786+00:00",
@@ -1953,12 +1977,12 @@
   },
   "source_cursors": {
     "uel_apify_clubs_faculties": 20,
-    "uel_apify_priority": 5
+    "uel_apify_priority": 10
   },
   "source_last_poll": {
     "uel_apify_clubs_faculties": "2026-12-24T01:08:09.701162+00:00",
     "uel_apify_fb": "2026-12-11T14:34:26.488611+00:00",
-    "uel_apify_priority": "2026-12-24T01:08:09.701162+00:00",
-    "uel_website_html": "2026-12-24T01:08:09.701162+00:00"
+    "uel_apify_priority": "2026-12-24T07:22:09.320759+00:00",
+    "uel_website_html": "2026-12-24T07:22:09.320759+00:00"
   }
 }
