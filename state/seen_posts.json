@@ -486,6 +486,12 @@
       "title": "[MỪNG NGÀY GIỖ TỔ HÙNG VƯƠNG - MÙNG 10 THÁNG 3 ÂM LỊCH]",
       "url": "https://www.facebook.com/YcuUEL/posts/pfbid0hBtR2ZaECq3xjLbGu6mAsGBVHt4hdLq2Kw8EXrMBCcGBdPvFxxbj7p9LkWwSFpkyl"
     },
+    "4422c132d3b22daa": {
+      "first_seen_at": "2026-12-25T07:03:51.000217+00:00",
+      "source_id": "uel_apify_priority",
+      "title": "UEL khen thưởng 268 sinh viên có thành tích nổi bật trong năm 2026 ️🎉",
+      "url": "https://www.facebook.com/uel.edu.vn/posts/pfbid03JaqMEhjoYtM7XoPm8JiXM33jBhZUNeJASNkjX7Nxgtt622wPNYt6cPAeMYoMSGBl"
+    },
     "443f6eb4416ada3a": {
       "first_seen_at": "2026-12-20T01:08:01.428702+00:00",
       "source_id": "uel_apify_clubs_faculties",
@@ -1122,6 +1128,12 @@
       "title": "[MỪNG NGÀY GIỖ TỔ HÙNG VƯƠNG - MÙNG 10 THÁNG 3 ÂM LỊCH]",
       "url": "https://www.facebook.com/YcuUEL/posts/pfbid02ksB7v6EKEicqYwx6bDEhMSPXBLSCWuU1NQquMu6gb2pngH4CEcGiMau8Y27CYhvml"
     },
+    "8d4e5480970ac9b4": {
+      "first_seen_at": "2026-12-25T07:03:51.000217+00:00",
+      "source_id": "uel_apify_priority",
+      "title": "⚡ LIÊN HOAN FLASHMOB HỌC ĐƯỜNG - SFEST SPIRIT 2027",
+      "url": "https://www.facebook.com/hoisinhvienVietNamHCM/posts/pfbid02qJ3GtBCqoLVo4ZjYEkB383pEapCCuxK2fgTsuww5jp8qwWYpBBLrd2CLALUPnDyml"
+    },
     "8df36dc75eabe1bb": {
       "first_seen_at": "2026-12-16T23:30:21.051942+00:00",
       "source_id": "uel_apify_priority",
@@ -1746,6 +1758,12 @@
       "title": "💙 [FTC | RECAP ĐẠI HỘI THÀNH VIÊN CÂU LẠC BỘ CÔNG NGHỆ TÀI CHÍNH, NHIỆM KỲ 2026 – 2027]",
       "url": "https://www.facebook.com/clbfintechuel/posts/pfbid02rb4rsQi1bG4t21AxN4FpZGXb32Kaub7y8qhhnoPUC96gHutKKj53vpWL9DTcRtH7l"
     },
+    "dab00f482d81b009": {
+      "first_seen_at": "2026-12-25T07:03:51.000217+00:00",
+      "source_id": "uel_apify_priority",
+      "title": "Khám phá ngay góc nhìn từ giảng viên UEL, đại diện Ví điện tử ShopeePay và Chứng khoán An Bình (ABS) trong buổi Talkshow",
+      "url": "https://www.facebook.com/HTPT.UEL/posts/pfbid0C4QoPeDkiuhfcmczUDrn6YdCQFPeMZBjhbcLBntV3dMXvYLhfwnMdU89EiitBPzml"
+    },
     "dacbacc2345f5218": {
       "first_seen_at": "2026-12-22T02:13:26.769906+00:00",
       "source_id": "uel_apify_clubs_faculties",
@@ -2085,12 +2103,12 @@
   },
   "source_cursors": {
     "uel_apify_clubs_faculties": 34,
-    "uel_apify_priority": 9
+    "uel_apify_priority": 3
   },
   "source_last_poll": {
     "uel_apify_clubs_faculties": "2026-12-25T00:41:45.320710+00:00",
     "uel_apify_fb": "2026-12-11T14:34:26.488611+00:00",
-    "uel_apify_priority": "2026-12-25T00:41:45.320710+00:00",
-    "uel_website_html": "2026-12-25T00:41:45.320710+00:00"
+    "uel_apify_priority": "2026-12-25T07:03:51.000217+00:00",
+    "uel_website_html": "2026-12-25T07:03:51.000217+00:00"
   }
 }
