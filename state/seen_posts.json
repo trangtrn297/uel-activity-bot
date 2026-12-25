@@ -1,5 +1,11 @@
 {
   "seen_posts": {
+    "00bf195cbff5f530": {
+      "first_seen_at": "2026-12-25T14:41:56.223985+00:00",
+      "source_id": "uel_apify_clubs_faculties",
+      "title": "🌟 [BẬT MÍ DIỄN GIẢ ĐỒNG HÀNH TRÊN HÀNH TRÌNH GIẢI MÃ GIÁ TRỊ THẬT TRONG MARKETING] 🌟",
+      "url": "https://www.facebook.com/marketinguelclub/posts/pfbid02shcN7BkpFj7CMuz7RacPYniK8eZdnXnRwfs65eQc6JGDj86upzxfYCuMYrnXgRBYl"
+    },
     "017480b0004817b5": {
       "first_seen_at": "2026-12-16T06:20:39.675519+00:00",
       "source_id": "uel_apify_priority",
@@ -119,6 +125,12 @@
       "source_id": "uel_website_html",
       "title": "Khoa Kinh tế đối ngoại",
       "url": "https://www.uel.edu.vn/fier"
+    },
+    "123125ce10b12b08": {
+      "first_seen_at": "2026-12-25T14:41:56.223985+00:00",
+      "source_id": "uel_apify_priority",
+      "title": "Lợi ích hài hòa - ngăn kích động từ thu hồi đất",
+      "url": "https://www.facebook.com/UELDASA/posts/pfbid0AoTZgG4JaC3qtynFSJnMERd4CBWtjcq3XA11Vi3KMWJpxfWeVzGc8W3cQ4RRpPT1l"
     },
     "124b29d903828a7b": {
       "first_seen_at": "2026-12-16T06:20:39.675519+00:00",
@@ -366,6 +378,12 @@
       "title": "🚀 [TIẾP NỐI DI SẢN] “BỨT PHÁ VỀ ĐÍCH” - 12 GIỜ VÀNG BÌNH CHỌN BÀI THI TRÊN TIKTOK",
       "url": "https://www.facebook.com/youth.uel/posts/pfbid02rSz4EhwPNd4MGKFfb3VxQ5cNwi2R9Y2pT5ExYQSHoxXsuyeuW7jffooy5XnVUeQyl"
     },
+    "37347c75b18e6384": {
+      "first_seen_at": "2026-12-25T14:41:56.223985+00:00",
+      "source_id": "uel_apify_priority",
+      "title": "CHUỖI CHƯƠNG TRÌNH VĂN MINH HỌC ĐƯỜNG - AN NINH SINH VIÊN 2026| XUKI BLOOMING",
+      "url": "https://www.facebook.com/Doisinhvienxungkich/posts/pfbid027THKahErW3UEVyQH14tz54ZHsZQdeGHC5ph3W8QznDBmXYAgqj7dCn9qRhT9cexCl"
+    },
     "37e95a1158ea69f2": {
       "first_seen_at": "2026-12-23T01:48:04.488706+00:00",
       "source_id": "uel_apify_clubs_faculties",
@@ -414,11 +432,29 @@
       "title": "Chung kết Cuộc thi UEL Beyond \"Chạm bản sắc - Mở hội nhập\"",
       "url": "https://appyouth.uel.edu.vn/hoatdong?event_id=104"
     },
+    "3d43157070d3c618": {
+      "first_seen_at": "2026-12-25T14:41:56.223985+00:00",
+      "source_id": "uel_apify_priority",
+      "title": "[NIC x UEL] TỔNG KẾT BẢNG XẾP HẠNG THÁNG 11 & FINDING YOUR PATHWAYS #6: FUTURE LEADER & CREATOR – THIẾT KẾ SẢN PHẨM VÀ D",
+      "url": "https://www.facebook.com/iec.uel/posts/pfbid02HMBVex1cvMWfDNjmnLBAohMxyK6AGWNnLugRYrqeWqTZUPswgvcAUAiXCdRvjmNEl"
+    },
     "3d5c484e803b7a72": {
       "first_seen_at": "2026-12-14T16:26:41.180719+00:00",
       "source_id": "uel_appyouth_api",
       "title": "Phiên toà giả định và tuyên truyền pháp luật về an ninh mạng, phòng, chống tội phạm sử dụng công nghệ cao",
       "url": "https://appyouth.uel.edu.vn/hoatdong?event_id=107"
+    },
+    "3dff83e586db14e2": {
+      "first_seen_at": "2026-12-25T14:41:56.223985+00:00",
+      "source_id": "uel_apify_clubs_faculties",
+      "title": "🎉 CHÚC MỪNG TỐT NGHIỆP - KHÉP LẠI MỘT HÀNH TRÌNH, RỰC RỠ MỘT TƯƠNG LAI 🎉",
+      "url": "https://www.facebook.com/youthtravelclub/posts/pfbid02KwfyizPxNiDDrN6b3g2e7aVdGqcdByzyRri8c4MyfdzwPtY1LcRE6h2zzHDcbwyWl"
+    },
+    "3ed1c14e75911c31": {
+      "first_seen_at": "2026-12-25T14:41:56.223985+00:00",
+      "source_id": "uel_appyouth_api",
+      "title": "Hội nghị học tập Nghị quyết Đại hội đại biểu Đoàn TNCS Hồ Chí Minh Thành phố Hồ Chí Minh lần thứ I, nhiệm kỳ 2025 - 2030",
+      "url": "https://appyouth.uel.edu.vn/hoatdong?event_id=148"
     },
     "3edf484313774f7a": {
       "first_seen_at": "2026-12-25T00:41:45.320710+00:00",
@@ -701,6 +737,12 @@
       "source_id": "uel_website_html",
       "title": "Chương trình đào tạo nội bộ - Hội thảo khoa học kết hợp nghỉ mát RECHARGE & CONNECT đợt 2-2026",
       "url": "https://www.uel.edu.vn/chuong-trinh-dao-tao-noi-bo-hoi-thao-khoa-hoc-ket-hop-nghi-mat-recharge-connect-dot-2-2026"
+    },
+    "6204feaaedcf3210": {
+      "first_seen_at": "2026-12-25T14:41:56.223985+00:00",
+      "source_id": "uel_apify_clubs_faculties",
+      "title": "[𝐅𝐄𝐒𝐄 𝐆𝐑𝐎𝐔𝐏 𝐱 𝐕𝐈𝐄𝐓𝐐𝐔𝐀𝐍𝐓 | 𝐑𝐄𝐂𝐀𝐏 𝐓𝐀𝐋𝐊𝐒𝐇𝐎𝐖 𝐐𝐔𝐀𝐍𝐓 𝐅𝐈𝐍𝐀𝐍𝐂𝐄: 𝐅𝐑𝐎𝐌 𝐃𝐀𝐓𝐀 𝐓𝐎 𝐀𝐋𝐏𝐇𝐀]",
+      "url": "https://www.facebook.com/fesegroup.uel/posts/pfbid0GfRtMAYib4PiQbttJBDfiTrK1kSnBM6NiW8Jf4Rx518dwFiXwMDL8MsD7VdbUuWwl"
     },
     "628129298f346ba8": {
       "first_seen_at": "2026-12-11T15:18:40.604974+00:00",
@@ -1050,6 +1092,12 @@
       "title": "📢 THÔNG BÁO ĐÓNG CỬA THƯ VIỆN UEL",
       "url": "https://www.facebook.com/uel.lib/posts/pfbid02kMTzsrBiAcTgmWHWmcX7USViqmjudrE95nbeG32gPtMt7LEthRNp6Bp2SgB31jUSl"
     },
+    "874e305de5a049cf": {
+      "first_seen_at": "2026-12-25T14:41:56.223985+00:00",
+      "source_id": "uel_apify_clubs_faculties",
+      "title": "𝐍𝐡𝐚𝐧 đ𝐞̂̀: Mô hình dịch vụ học thuật số áp dụng cho thư viện đại học",
+      "url": "https://www.facebook.com/CentralLibraryVNU/posts/pfbid02Jes4WAQLSW1Y153sp46Un2G3Skqg7nLXLtS9gdt9ya3brcThFXzWcKdYGKYPzoecl"
+    },
     "87506c9526a5d8f4": {
       "first_seen_at": "2026-12-17T16:47:44.290072+00:00",
       "source_id": "uel_appyouth_api",
@@ -1115,6 +1163,12 @@
       "source_id": "uel_apify_priority",
       "title": "🌟CHÚC MỪNG CÁC ĐỒNG CHÍ BAN CHẤP HÀNH ĐOÀN TRƯỜNG NHIỆM KỲ 2025 - 2027🌟",
       "url": "https://www.facebook.com/youth.uel/posts/pfbid02MkjR7VAwnhkmv1UGRbNDj2z5ZdM4XU1MjxMab4ddaNQLATinKBmiQiJ1DXqtsZLWl"
+    },
+    "8c4a7b17e38e08d9": {
+      "first_seen_at": "2026-12-25T14:41:56.223985+00:00",
+      "source_id": "uel_appyouth_api",
+      "title": "Diễn đàn Câu lạc bộ Lý luận trẻ và Học tập Chuyên đề",
+      "url": "https://appyouth.uel.edu.vn/hoatdong?event_id=147"
     },
     "8c980bbe98893ec8": {
       "first_seen_at": "2026-12-22T09:03:43.112505+00:00",
@@ -1518,6 +1572,12 @@
       "title": "Khoa Toán kinh tế",
       "url": "https://www.uel.edu.vn/fem"
     },
+    "bccd0092a8ee5947": {
+      "first_seen_at": "2026-12-25T14:41:56.223985+00:00",
+      "source_id": "uel_apify_priority",
+      "title": "💙 [TRI ÂN BAN ĐIỀU HÀNH NHIỆM KỲ XXIV] 💙",
+      "url": "https://www.facebook.com/ctxh.uel/posts/pfbid0Ygb9FTqF9tC7dGKc6Zw2YyAySwd7YfHgXfg8wyXQ6odeMGKZu7NPPTKokuMbRDz6l"
+    },
     "bd2da87533384fce": {
       "first_seen_at": "2026-12-17T10:26:08.066052+00:00",
       "source_id": "uel_apify_priority",
@@ -1602,6 +1662,12 @@
       "title": "Tuyển dụng Thông tin các vị trí đang tuyển dụng tại UEL.",
       "url": "https://tuyendung.uel.edu.vn/"
     },
+    "c6c7edf6a56f58a9": {
+      "first_seen_at": "2026-12-25T14:41:56.223985+00:00",
+      "source_id": "uel_apify_clubs_faculties",
+      "title": "[UEL’S DAY 2026] TRẠM ƯU ĐÃI 10% TẠI CAFÉ DE UEL & UEL BAKERY ☕🍜🥟",
+      "url": "https://www.facebook.com/uelbakery/posts/pfbid0fny49yMLX5SVuyRP3cgDCqSgG1QYag4NReqPBs27mj2uBNFNYA7VoowaFcVkxCukl"
+    },
     "c8e2b3489dd124a7": {
       "first_seen_at": "2026-12-15T12:56:23.579256+00:00",
       "source_id": "uel_apify_priority",
@@ -1655,6 +1721,12 @@
       "source_id": "uel_apify_priority",
       "title": "[NIC x UEL] TỔNG KẾT BẢNG XẾP HẠNG THÁNG 11 & FINDING YOUR PATHWAYS #6: FUTURE LEADER & CREATOR – THIẾT KẾ SẢN PHẨM VÀ D",
       "url": "https://www.facebook.com/iec.uel/posts/pfbid02HG3U1NDuNj5G4HursqhMGr3JJgyeJ5FzHRJaVjhHvMrkHrVLjGvH9QFBeZYTPCdol"
+    },
+    "ce8f275e2e12bc81": {
+      "first_seen_at": "2026-12-25T14:41:56.223985+00:00",
+      "source_id": "uel_apify_clubs_faculties",
+      "title": "[ECS CLUB || HAPPY TEACHER'S DAY || TRI ÂN NGÀY NHÀ GIÁO VIỆT NAM 20 THÁNG ]",
+      "url": "https://www.facebook.com/ecsclub/posts/pfbid0Vu4t5iaa6dHrLGySBpEGf8uwjeCjRpJCrbP77zEJoWEoe8img21BDMhVhehCvtfal"
     },
     "cf951f4b52888fb5": {
       "first_seen_at": "2026-12-18T11:27:41.182038+00:00",
@@ -2102,13 +2174,13 @@
     }
   },
   "source_cursors": {
-    "uel_apify_clubs_faculties": 34,
-    "uel_apify_priority": 3
+    "uel_apify_clubs_faculties": 41,
+    "uel_apify_priority": 8
   },
   "source_last_poll": {
-    "uel_apify_clubs_faculties": "2026-12-25T00:41:45.320710+00:00",
+    "uel_apify_clubs_faculties": "2026-12-25T14:41:56.223985+00:00",
     "uel_apify_fb": "2026-12-11T14:34:26.488611+00:00",
-    "uel_apify_priority": "2026-12-25T07:03:51.000217+00:00",
-    "uel_website_html": "2026-12-25T07:03:51.000217+00:00"
+    "uel_apify_priority": "2026-12-25T14:41:56.223985+00:00",
+    "uel_website_html": "2026-12-25T14:41:56.223985+00:00"
   }
 }
