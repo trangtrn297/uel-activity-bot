@@ -552,6 +552,12 @@
       "title": "| CHÀO MỪNG 82 NĂM NGÀY THÀNH LẬP QUÂN ĐỘI NHÂN DÂN VIỆT NAM (22/12/1944 - 22/12/2026) |",
       "url": "https://www.facebook.com/DoanKhoaQTKDUEL/posts/pfbid01MYsqmdhRdpi7Vn7Rx2bCEvRCMY7icarz7RQv17WwboFW2UCZePaLSXkAoLXLEBWl"
     },
+    "4575b961e5040926": {
+      "first_seen_at": "2026-12-26T06:06:27.872929+00:00",
+      "source_id": "uel_appyouth_api",
+      "title": "MINIGAME SINH VIÊN 5 TỐT || CÙNG GIẢI MÃ, RINH ĐIỂM RÈN LUYỆN",
+      "url": "https://appyouth.uel.edu.vn/hoatdong?event_id=145"
+    },
     "4590c34793e29216": {
       "first_seen_at": "2026-12-13T10:02:17.362036+00:00",
       "source_id": "uel_apify_priority",
@@ -2229,6 +2235,6 @@
     "uel_apify_clubs_faculties": "2026-12-26T00:10:24.295945+00:00",
     "uel_apify_fb": "2026-12-11T14:34:26.488611+00:00",
     "uel_apify_priority": "2026-12-26T00:10:24.295945+00:00",
-    "uel_website_html": "2026-12-26T00:10:24.295945+00:00"
+    "uel_website_html": "2026-12-26T06:06:27.872929+00:00"
   }
 }
